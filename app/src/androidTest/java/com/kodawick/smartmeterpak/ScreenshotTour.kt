@@ -42,6 +42,21 @@ class ScreenshotTour {
             shot("meter/new", "17-meter-new-$lang")
             shot("savedbill/${ids.homeBill}?pay=true", "18-pay-bill-$lang")
         }
+        // Dark theme pass (English and Urdu) to check the navy look.
+        for (lang in listOf("en", "ur")) {
+            val ids = runBlocking { Demo.seed(app, urdu = lang == "ur") }
+            setLanguage(lang)
+            app.prefs.theme = "DARK"
+            shot("home", "21-dark-dashboard-$lang")
+            shot("meters", "22-dark-meters-$lang")
+            shot("bill/${ids.home}", "23-dark-estimate-$lang")
+            shot("savedbill/${ids.homeBill}?pay=true", "24-dark-pay-bill-$lang")
+            shot("check", "25-dark-check-$lang")
+            shot("calc", "26-dark-calculator-$lang")
+            shot("reports", "27-dark-reports-$lang")
+            shot("settings", "28-dark-settings-$lang")
+            app.prefs.theme = "SYSTEM"
+        }
         setLanguage("")
     }
 
