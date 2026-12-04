@@ -87,7 +87,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --warning-mode none assembleDebug assembleDebugAndroidTest 2>&1 | tee device-build.log
+          ./gradlew --no-daemon --warning-mode none assembleDebug assembleDebugAndroidTest assemblePreview 2>&1 | tee device-build.log
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

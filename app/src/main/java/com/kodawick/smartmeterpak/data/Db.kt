@@ -14,6 +14,8 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Update
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "meters")
@@ -205,7 +207,11 @@ interface MonthDao {
     suspend fun deleteAll()
 }
 
-@Database(entities = [MeterEntity::class, ReadingEntity::class, MonthEntity::class, BillEntity::class], version = 1, exportSchema = true)
+/**
+ * Version history (every schema change needs a new version and a migration, or phones that update crash):
+ * 1 = up to the 21 Nov 2026 test build; 2 = gas (meters.utility, meters.gcv), 4 Dec 2026.
+ */
+@Database(entities = [MeterEntity::class, ReadingEntity::class, MonthEntity::class, BillEntity::class], version = 2, exportSchema = true)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun bills(): BillDao
     abstract fun meters(): MeterDao
@@ -213,7 +219,19 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun months(): MonthDao
 
     companion object {
-        fun build(context: Context): AppDatabase =
-            Room.databaseBuilder(context, AppDatabase::class.java, "smartmeterpak.db").build()
+        const val NAME = "smartmeterpak.db"
+
+        /** Gas: every existing connection is electricity, with no calorific value of its own. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `meters` ADD COLUMN `utility` TEXT NOT NULL DEFAULT 'ELECTRICITY'")
+                db.execSQL("ALTER TABLE `meters` ADD COLUMN `gcv` REAL NOT NULL DEFAULT 0.0")
+            }
+        }
+
+        val MIGRATIONS = arrayOf(MIGRATION_1_2)
+
+        fun build(context: Context, name: String = NAME): AppDatabase =
+            Room.databaseBuilder(context, AppDatabase::class.java, name).addMigrations(*MIGRATIONS).build()
     }
 }

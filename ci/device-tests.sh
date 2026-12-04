@@ -32,8 +32,26 @@ adb logcat -c
 run RepositoryTest
 run OnlineBillTest
 run SecurityTest
+run MigrationTest
 run ScreenshotTour
 adb pull /sdcard/Android/data/$APP/files/screens "$OUT/" > /dev/null 2>&1 || true
+# Smoke test: the release-optimised test build (what is sent to phones) starts and keeps running.
+PREVIEW=$(ls app/build/outputs/apk/preview/*.apk 2>/dev/null | head -1)
+if [ -n "$PREVIEW" ]; then
+  echo "=== Preview smoke test"
+  adb install -r -g "$PREVIEW" 2>&1 | tail -1
+  adb logcat -c
+  adb shell am start -W -n com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity > /dev/null 2>&1
+  sleep 10
+  adb shell am start -W -n com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity > /dev/null 2>&1
+  sleep 5
+  if adb shell pidof com.kodawick.smartmeterpak.test > /dev/null && ! adb logcat -d | grep -q "FATAL EXCEPTION"; then
+    echo "OK preview starts" | tee -a "$OUT/summary.txt"
+  else
+    echo "FAILED preview start" | tee -a "$OUT/summary.txt"
+    adb logcat -d | grep -A40 "FATAL EXCEPTION" > "$OUT/preview-crash.txt"
+  fi
+fi
 adb logcat -d -v time > "$OUT/logcat-full.txt" 2>&1
 grep -E "AndroidRuntime|FATAL|SmartMeter|kodawick" "$OUT/logcat-full.txt" | tail -400 > "$OUT/logcat.txt"
 ls -la "$OUT" "$OUT/screens" 2>/dev/null
