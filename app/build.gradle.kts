@@ -85,6 +85,12 @@ kotlin {
     }
 }
 
+// Room writes the same schema file from every variant's KSP task: run those tasks one at a time so they never race.
+tasks.matching { it.name == "kspPreviewKotlin" || it.name == "kspReleaseKotlin" }.configureEach {
+    mustRunAfter("kspDebugKotlin")
+    if (name == "kspReleaseKotlin") mustRunAfter("kspPreviewKotlin")
+}
+
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
     arg("room.generateKotlin", "true")
