@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Android 12+ launch screen: gauge mark on deep sea green, tagline as the branding line. -->
+    <!-- Android 12+ launch screen: gauge mark on KodaWick navy, tagline as the branding line. -->
     <style name="Theme.SmartMeterPak" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="colorPrimary">@color/deep_sea_green</item>
-        <item name="colorAccent">@color/light_teal</item>
-        <item name="android:windowSplashScreenBackground">@color/deep_sea_green</item>
+        <item name="colorPrimary">@color/brand_blue</item>
+        <item name="colorAccent">@color/brand_cyan</item>
+        <item name="android:windowSplashScreenBackground">@color/brand_navy</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
         <item name="android:windowSplashScreenBrandingImage">@drawable/splash_tagline</item>
     </style>

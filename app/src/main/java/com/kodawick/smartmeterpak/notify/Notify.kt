@@ -54,7 +54,7 @@ object Notifier {
         if (!canNotify(ctx)) return
         val n = NotificationCompat.Builder(ctx, channel)
             .setSmallIcon(R.drawable.ic_notification)
-            .setColor(ContextCompat.getColor(ctx, R.color.deep_sea_green))
+            .setColor(ContextCompat.getColor(ctx, R.color.brand_blue))
             .setContentTitle(title)
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
@@ -87,7 +87,7 @@ object Notifier {
         if (!canNotify(ctx)) return
         val n = NotificationCompat.Builder(ctx, CH_REMINDERS)
             .setSmallIcon(R.drawable.ic_notification)
-            .setColor(ContextCompat.getColor(ctx, R.color.deep_sea_green))
+            .setColor(ContextCompat.getColor(ctx, R.color.brand_blue))
             .setContentTitle(ctx.getString(R.string.reminder_title))
             .setContentText(ctx.getString(R.string.reminder_text))
             .setContentIntent(openApp(ctx, null, ID_REMINDER))
@@ -120,7 +120,7 @@ object Notifier {
         val more = if (budget != null && budget > 0) "\n" + ctx.getString(R.string.alert_text_budget, Fmt.decimal1(budget)).let { if (s.isGas) gasify(it) else it } else ""
         val n = NotificationCompat.Builder(ctx, CH_ALERTS)
             .setSmallIcon(R.drawable.ic_notification)
-            .setColor(ContextCompat.getColor(ctx, R.color.deep_sea_green))
+            .setColor(ContextCompat.getColor(ctx, R.color.brand_blue))
             .setContentTitle(title)
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text + more))

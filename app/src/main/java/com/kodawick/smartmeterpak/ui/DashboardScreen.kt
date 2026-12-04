@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
@@ -106,15 +107,15 @@ private fun Greeting(name: String) {
             else -> R.string.greet_evening
         },
     )
-    Surface(shape = RoundedCornerShape(20.dp), color = Color.Transparent) {
+    Surface(shape = RoundedCornerShape(24.dp), color = Color.Transparent) {
         Column(
             Modifier.fillMaxWidth()
-                .background(Brush.linearGradient(listOf(Brand.DeepSeaGreen, Brand.CharcoalBlue)), RoundedCornerShape(20.dp))
+                .background(Brush.linearGradient(Brand.HighlightGradient), RoundedCornerShape(24.dp))
                 .padding(20.dp),
         ) {
             Text(if (name.isBlank()) hello else stringResource(R.string.greet_named, hello, name), color = Color.White, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(4.dp))
-            Text(stringResource(R.string.tagline), color = Brand.LightTeal, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.tagline), color = Brand.Frost, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
             Text(Fmt.date(LocalDate.now().toEpochDay(), currentLocale()), color = Color.White.copy(alpha = 0.8f), style = MaterialTheme.typography.bodySmall)
         }
     }
@@ -143,7 +144,7 @@ private fun ActionGrid(nav: NavController, states: List<MeterState>) {
                         modifier = Modifier.weight(1f),
                     ) {
                         Column(Modifier.fillMaxWidth().heightIn(min = 92.dp).padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                            Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = RoundedCornerShape(12.dp)) {
+                            Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = CircleShape) {
                                 Icon(a.icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(8.dp).size(24.dp))
                             }
                             Spacer(Modifier.height(6.dp))
@@ -235,15 +236,22 @@ private fun StatsGrid(states: List<MeterState>, nav: NavController) {
 
 @Composable
 fun StatTile(title: String, value: String, sub: String, modifier: Modifier = Modifier, accent: Boolean = false, icon: ImageVector? = null, onClick: (() -> Unit)? = null) {
-    val colors = CardDefaults.cardColors(containerColor = if (accent) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow)
+    // The accent tile is the bright blue highlight card; the others are plain cards.
+    val colors = CardDefaults.cardColors(containerColor = if (accent) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerLow)
+    val ink = if (accent) Color.White else MaterialTheme.colorScheme.onSurface
+    val quiet = if (accent) Color.White.copy(alpha = 0.82f) else MaterialTheme.colorScheme.onSurfaceVariant
     val content: @Composable () -> Unit = {
-        Column(Modifier.fillMaxWidth().padding(14.dp)) {
+        Column(
+            Modifier.fillMaxWidth()
+                .then(if (accent) Modifier.background(Brush.linearGradient(Brand.HighlightGradient)) else Modifier)
+                .padding(14.dp),
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f), maxLines = 1)
-                if (icon != null) Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+                Text(title, style = MaterialTheme.typography.labelMedium, color = quiet, modifier = Modifier.weight(1f), maxLines = 1)
+                if (icon != null) Icon(icon, null, tint = if (accent) Color.White else MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
             }
-            Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 1, color = if (accent) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface)
-            Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 1, color = ink)
+            Text(sub, style = MaterialTheme.typography.bodySmall, color = quiet, maxLines = 1)
         }
     }
     if (onClick != null) Card(onClick = onClick, colors = colors, modifier = modifier) { content() }

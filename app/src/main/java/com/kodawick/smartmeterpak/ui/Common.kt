@@ -34,8 +34,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -75,6 +73,19 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.semantics.Role
 
 /** Number and date formatting. Digits stay Western, as on Pakistani bills. */
 object Fmt {
@@ -258,29 +269,51 @@ fun ScreenScaffold(
     content: @Composable (PaddingValues) -> Unit,
 ) {
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            TopAppBar(
-                title = {
-                    if (brandTitle) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(painterResource(R.drawable.ic_bolt), contentDescription = null, tint = Color.Unspecified, modifier = Modifier.size(28.dp))
-                            Spacer(Modifier.width(10.dp))
-                            Text(title, fontWeight = FontWeight.Bold, style = LocalTextStyle.current.latin())
-                        }
-                    } else {
-                        Text(title, maxLines = 1)
-                    }
-                },
-                navigationIcon = {
-                    if (back) {
-                        IconButton(onClick = { nav.popBackStack() }) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
-                        }
-                    }
-                },
-                actions = actions,
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
+            val barColors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.background,
+                scrolledContainerColor = MaterialTheme.colorScheme.background,
             )
+            val backButton: @Composable () -> Unit = {
+                if (back) {
+                    FilledTonalIconButton(
+                        onClick = { nav.popBackStack() },
+                        modifier = Modifier.padding(start = 8.dp),
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                        ),
+                    ) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                    }
+                }
+            }
+            if (brandTitle || !back) {
+                TopAppBar(
+                    title = {
+                        if (brandTitle) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(painterResource(R.drawable.ic_bolt), contentDescription = null, tint = Color.Unspecified, modifier = Modifier.size(28.dp))
+                                Spacer(Modifier.width(10.dp))
+                                Text(title, fontWeight = FontWeight.Bold, style = LocalTextStyle.current.latin())
+                            }
+                        } else {
+                            Text(title, maxLines = 1, fontWeight = FontWeight.SemiBold)
+                        }
+                    },
+                    navigationIcon = backButton,
+                    actions = actions,
+                    colors = barColors,
+                )
+            } else {
+                CenterAlignedTopAppBar(
+                    title = { Text(title, maxLines = 1, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.titleMedium) },
+                    navigationIcon = backButton,
+                    actions = actions,
+                    colors = barColors,
+                )
+            }
         },
         bottomBar = { if (bottomBar) BottomNav(nav) },
         floatingActionButton = fab,
@@ -292,32 +325,69 @@ fun ScreenScaffold(
 private fun BottomNav(nav: NavController) {
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route ?: Routes.HOME
-    NavigationBar {
-        val items = listOf(
-            Triple(Routes.HOME, Icons.Filled.Home, R.string.nav_home),
-            Triple(Routes.METERS, Icons.Filled.Speed, R.string.nav_meters),
-            Triple(Routes.CALC, Icons.Filled.Calculate, R.string.nav_calculate),
-            Triple(Routes.REPORTS, Icons.Filled.Insights, R.string.nav_reports),
-            Triple(Routes.SETTINGS, Icons.Filled.Settings, R.string.nav_settings),
-        )
-        for ((r, icon, label) in items) {
-            val here = route == r || route.startsWith("$r?")
-            NavigationBarItem(
-                selected = here,
-                alwaysShowLabel = false,
-                onClick = {
-                    if (!here) {
-                        nav.navigate(r) {
-                            popUpTo(Routes.HOME) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
+    val items = listOf(
+        Triple(Routes.HOME, Icons.Filled.Home, R.string.nav_home),
+        Triple(Routes.METERS, Icons.Filled.Speed, R.string.nav_meters),
+        Triple(Routes.CALC, Icons.Filled.Calculate, R.string.nav_calculate),
+        Triple(Routes.REPORTS, Icons.Filled.Insights, R.string.nav_reports),
+        Triple(Routes.SETTINGS, Icons.Filled.Settings, R.string.nav_settings),
+    )
+    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
+        Surface(
+            shape = RoundedCornerShape(32.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            shadowElevation = 8.dp,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Row(Modifier.padding(horizontal = 6.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                for ((r, icon, label) in items) {
+                    val here = route == r || route.startsWith("$r?")
+                    val text = stringResource(label)
+                    Column(
+                        Modifier.weight(1f)
+                            .clip(RoundedCornerShape(16.dp))
+                            .selectable(selected = here, role = Role.Tab) {
+                                if (!here) {
+                                    nav.navigate(r) {
+                                        popUpTo(Routes.HOME) { saveState = true }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                }
+                            }
+                            .padding(vertical = 2.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Box(
+                            Modifier.size(44.dp).clip(CircleShape)
+                                .background(if (here) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerLow),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(icon, contentDescription = null, tint = if (here) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant)
                         }
+                        Text(
+                            text,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (here) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = if (here) FontWeight.SemiBold else FontWeight.Normal,
+                            maxLines = 1,
+                        )
                     }
-                },
-                icon = { Icon(icon, contentDescription = null) },
-                label = { Text(stringResource(label), maxLines = 1) },
-            )
+                }
+            }
         }
+    }
+}
+
+/** The bright blue card for the main number on a screen (bill estimate, calculator result, saved bill). */
+@Composable
+fun HighlightCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = Color.White),
+        shape = RoundedCornerShape(24.dp),
+    ) {
+        Column(Modifier.fillMaxWidth().background(Brush.linearGradient(Brand.HighlightGradient)), content = content)
     }
 }
 

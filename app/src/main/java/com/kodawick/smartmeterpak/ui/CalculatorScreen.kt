@@ -238,7 +238,7 @@ fun CalculatorScreen(nav: NavController) {
                     salesTaxRegistered = ct != ConsumerType.HOME && stRegistered, electricityDuty = duty,
                 )
                 val bill = remember(conn, off, peak, tier) { BillCalculator(tariff).estimate(conn, Usage(off, peak), tier, app.prefs.adjustments(tariff)) }
-                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+                HighlightCard {
                     Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(str(R.string.calc_result, Fmt.units(total)), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
                         Text(money(bill.exactTotal), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)

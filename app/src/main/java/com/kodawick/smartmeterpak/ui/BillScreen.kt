@@ -91,7 +91,7 @@ fun BillScreen(nav: NavController, states: List<MeterState>?, meterId: Long) {
                 ) { Text(str(R.string.tab_so_far, Fmt.units(f.unitsSoFar))) }
             }
 
-            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+            HighlightCard {
                 Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(str(R.string.estimate_label), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
                     Text(money(bill.exactTotal), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)

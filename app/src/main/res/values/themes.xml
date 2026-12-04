@@ -4,7 +4,7 @@
         <item name="android:windowBackground">@color/window_background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="colorPrimary">@color/deep_sea_green</item>
-        <item name="colorAccent">@color/light_teal</item>
+        <item name="colorPrimary">@color/brand_blue</item>
+        <item name="colorAccent">@color/brand_cyan</item>
     </style>
 </resources>

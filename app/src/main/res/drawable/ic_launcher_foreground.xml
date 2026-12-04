@@ -15,7 +15,7 @@
     <!-- Used part of the gauge. -->
     <path
         android:pathData="M34.95,67 A22,22 0 0,1 65,36.95"
-        android:strokeColor="#7FDCCF"
+        android:strokeColor="#00E8FF"
         android:strokeWidth="6"
         android:strokeLineCap="round"
         android:fillColor="#00000000" />
@@ -31,12 +31,12 @@
         android:fillColor="#FFFFFF" />
     <path
         android:pathData="M54,54a2,2 0 1,1 0,4a2,2 0 1,1 0,-4"
-        android:fillColor="#0E6B5E" />
+        android:fillColor="#0062F5" />
     <!-- Bolt. -->
     <path
         android:pathData="M55.6,63.2 L49.8,71 L53.6,71 L52.4,76.6 L58.6,68.4 L54.8,68.4 L56.8,63.2 Z"
-        android:fillColor="#7FDCCF"
-        android:strokeColor="#7FDCCF"
+        android:fillColor="#00E8FF"
+        android:strokeColor="#00E8FF"
         android:strokeWidth="0.8"
         android:strokeLineJoin="round" />
 </vector>

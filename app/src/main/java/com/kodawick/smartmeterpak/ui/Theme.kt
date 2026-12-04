@@ -1,6 +1,13 @@
 package com.kodawick.smartmeterpak.ui
 
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Shapes
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -20,75 +27,115 @@ import com.kodawick.smartmeterpak.R
 import com.kodawick.smartmeterpak.SmartMeterApp
 import androidx.compose.ui.graphics.Color
 
-/** KodaWick palette. */
+/** KodaWick palette (brand kit): midnight and navy grounds, KodaWick blue, sky blue and ribbon cyan accents. */
 object Brand {
-    val DeepSeaGreen = Color(0xFF0E6B5E)
-    val CharcoalBlue = Color(0xFF2F3E4C)
-    val LightTeal = Color(0xFF7FDCCF)
-    val DarkCharcoal = Color(0xFF14181C)
-    val Success = Color(0xFF1E9E62)
-    val Amber = Color(0xFFE09B1A)
-    val Danger = Color(0xFFD64545)
-    val AmberContainer = Color(0xFFFFF1D6)
-    val DangerContainer = Color(0xFFFDE3E3)
-    val AmberContainerDark = Color(0xFF4A3712)
-    val DangerContainerDark = Color(0xFF4F1E1E)
+    val Midnight = Color(0xFF050C2D)
+    val Navy = Color(0xFF0A1E52)
+    val KodaWickBlue = Color(0xFF0062F5)
+    val SkyBlue = Color(0xFF0084FD)
+    val RoyalBlue = Color(0xFF0033C6)
+    val RibbonCyan = Color(0xFF00E8FF)
+    val Frost = Color(0xFFBFE9FF)
+    val Cloud = Color(0xFFF3F6FB)
+    val Mist = Color(0xFFDCE4F2)
+    val Slate = Color(0xFF5B6780)
+
+    /** The bright blue used for highlight cards and the main button, as in the brand's gradient. */
+    val HighlightGradient = listOf(Color(0xFF1E7BFF), RoyalBlue)
+
+    val Success = Color(0xFF1FB37A)
+    val Amber = Color(0xFFF2A43A)
+    val Danger = Color(0xFFF0545C)
+    val AmberContainer = Color(0xFFFFF1D9)
+    val DangerContainer = Color(0xFFFDE4E6)
+    val AmberContainerDark = Color(0xFF3D2E14)
+    val DangerContainerDark = Color(0xFF451C27)
 }
 
+/** Light: cloud ground, white cards, midnight ink, KodaWick blue. */
 private val Light = lightColorScheme(
-    primary = Brand.DeepSeaGreen,
+    primary = Brand.KodaWickBlue,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFCDEFE9),
-    onPrimaryContainer = Color(0xFF00201B),
-    secondary = Brand.CharcoalBlue,
+    primaryContainer = Brand.KodaWickBlue,
+    onPrimaryContainer = Color.White,
+    inversePrimary = Brand.SkyBlue,
+    secondary = Color(0xFF0089B8),
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFDCE4EC),
-    onSecondaryContainer = Color(0xFF17232E),
-    tertiary = Color(0xFF2A8C7E),
-    tertiaryContainer = Color(0xFFD7F5F0),
-    onTertiaryContainer = Color(0xFF00201B),
-    background = Color.White,
-    onBackground = Color(0xFF1A1F23),
-    surface = Color.White,
-    onSurface = Color(0xFF1A1F23),
-    surfaceVariant = Color(0xFFEEF3F2),
-    onSurfaceVariant = Color(0xFF55636A),
+    secondaryContainer = Color(0xFFDDEBFF),
+    onSecondaryContainer = Brand.Navy,
+    tertiary = Color(0xFF0089B8),
+    onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFD6F6FF),
+    onTertiaryContainer = Color(0xFF00344A),
+    background = Brand.Cloud,
+    onBackground = Brand.Midnight,
+    surface = Brand.Cloud,
+    onSurface = Brand.Midnight,
+    surfaceVariant = Color(0xFFE6EDF8),
+    onSurfaceVariant = Brand.Slate,
+    surfaceTint = Brand.KodaWickBlue,
     surfaceContainerLowest = Color.White,
-    surfaceContainerLow = Color(0xFFF6F9F8),
-    surfaceContainer = Color(0xFFF1F5F4),
-    surfaceContainerHigh = Color(0xFFEAF0EE),
-    surfaceContainerHighest = Color(0xFFE3EAE8),
-    outline = Color(0xFFB7C3C0),
-    outlineVariant = Color(0xFFDDE5E3),
-    error = Brand.Danger,
+    surfaceContainerLow = Color.White,
+    surfaceContainer = Color.White,
+    surfaceContainerHigh = Color.White,
+    surfaceContainerHighest = Color.White,
+    surfaceBright = Color.White,
+    surfaceDim = Color(0xFFE3E9F3),
+    outline = Color(0xFFAEBBD3),
+    outlineVariant = Brand.Mist,
+    inverseSurface = Brand.Navy,
+    inverseOnSurface = Color.White,
+    error = Color(0xFFD63A45),
+    errorContainer = Brand.DangerContainer,
+    onErrorContainer = Color(0xFF5C0A12),
 )
 
+/** Dark: midnight ground, navy cards, bright blue highlights and cyan accents. */
 private val Dark = darkColorScheme(
-    primary = Brand.LightTeal,
-    onPrimary = Color(0xFF00201B),
-    primaryContainer = Color(0xFF0A5249),
-    onPrimaryContainer = Color(0xFFCDEFE9),
-    secondary = Color(0xFFB7C8D8),
-    onSecondary = Color(0xFF17232E),
-    secondaryContainer = Brand.CharcoalBlue,
-    onSecondaryContainer = Color(0xFFDCE4EC),
-    tertiary = Color(0xFF7FDCCF),
-    tertiaryContainer = Color(0xFF184840),
-    onTertiaryContainer = Color(0xFFD7F5F0),
-    background = Brand.DarkCharcoal,
-    onBackground = Color(0xFFE3E8E7),
-    surface = Brand.DarkCharcoal,
-    onSurface = Color(0xFFE3E8E7),
-    surfaceVariant = Color(0xFF2A3236),
-    onSurfaceVariant = Color(0xFFB9C4C7),
-    surfaceContainerLowest = Color(0xFF0F1215),
-    surfaceContainerLow = Color(0xFF1A1F23),
-    surfaceContainer = Color(0xFF1E2428),
-    surfaceContainerHigh = Color(0xFF252C30),
-    surfaceContainerHighest = Color(0xFF30383C),
-    outline = Color(0xFF6E7B7F),
-    outlineVariant = Color(0xFF3A4448),
-    error = Color(0xFFFF8A80),
+    primary = Color(0xFF2E8BFF),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFF1268F0),
+    onPrimaryContainer = Color.White,
+    inversePrimary = Brand.KodaWickBlue,
+    secondary = Brand.RibbonCyan,
+    onSecondary = Color(0xFF00242E),
+    secondaryContainer = Color(0xFF1A2C66),
+    onSecondaryContainer = Brand.Frost,
+    tertiary = Color(0xFF5CC8FF),
+    onTertiary = Color(0xFF00273D),
+    tertiaryContainer = Color(0xFF133A6B),
+    onTertiaryContainer = Brand.Frost,
+    background = Color(0xFF070F33),
+    onBackground = Color(0xFFF2F5FF),
+    surface = Color(0xFF070F33),
+    onSurface = Color(0xFFF2F5FF),
+    surfaceVariant = Color(0xFF16245A),
+    onSurfaceVariant = Color(0xFF9AA8CC),
+    surfaceTint = Color(0xFF2E8BFF),
+    surfaceContainerLowest = Color(0xFF050B28),
+    surfaceContainerLow = Color(0xFF111D4D),
+    surfaceContainer = Color(0xFF132154),
+    surfaceContainerHigh = Color(0xFF17265C),
+    surfaceContainerHighest = Color(0xFF142257),
+    surfaceBright = Color(0xFF22346F),
+    surfaceDim = Color(0xFF070F33),
+    outline = Color(0xFF3C4F8A),
+    outlineVariant = Color(0xFF1F3170),
+    inverseSurface = Color(0xFFE6ECFA),
+    inverseOnSurface = Brand.Midnight,
+    error = Color(0xFFFF7A84),
+    onError = Color(0xFF4A0010),
+    errorContainer = Brand.DangerContainerDark,
+    onErrorContainer = Color(0xFFFFDADD),
+)
+
+/** Rounded, soft shapes like the brand's cards: 20 dp cards, 28 dp sheets and dialogs. */
+private val AppShapes = Shapes(
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(20.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(28.dp),
 )
 
 /** Noto Nastaliq Urdu (SIL Open Font License 1.1), one variable font file for all weights. */
@@ -137,5 +184,21 @@ fun SmartMeterTheme(content: @Composable () -> Unit) {
     }
     val urdu = LocalConfiguration.current.locales[0].language == "ur"
     val type = if (urdu && app.prefs.urduFont == "NASTALEEQ") UrduTypography else Base
-    MaterialTheme(colorScheme = if (dark) Dark else Light, typography = type, content = content)
+    // Status and navigation bar icons follow the app's theme, not only the phone's.
+    val activity = LocalContext.current.findActivity()
+    LaunchedEffect(dark, activity) {
+        activity?.enableEdgeToEdge(
+            statusBarStyle = if (dark) SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+            else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = if (dark) SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+            else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
+        )
+    }
+    MaterialTheme(colorScheme = if (dark) Dark else Light, typography = type, shapes = AppShapes, content = content)
+}
+
+private tailrec fun android.content.Context.findActivity(): ComponentActivity? = when (this) {
+    is ComponentActivity -> this
+    is android.content.ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

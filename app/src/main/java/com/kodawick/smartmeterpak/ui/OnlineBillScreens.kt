@@ -537,7 +537,7 @@ private fun BillFetchContent(nav: NavController, states: List<MeterState>?, comp
             val (bg, msg) = when (phase) {
                 FetchPhase.LOADING, FetchPhase.SUBMITTED -> MaterialTheme.colorScheme.surfaceContainer to stringResource(R.string.fetching_bill)
                 FetchPhase.WAIT_USER -> MaterialTheme.colorScheme.tertiaryContainer to stringResource(R.string.gas_tick_robot)
-                FetchPhase.DONE -> MaterialTheme.colorScheme.primaryContainer to stringResource(R.string.bill_found)
+                FetchPhase.DONE -> MaterialTheme.colorScheme.secondaryContainer to stringResource(R.string.bill_found)
                 FetchPhase.NOT_FOUND -> warnColors(false).first to stringResource(R.string.bill_not_found)
                 FetchPhase.ERROR -> warnColors(true).first to stringResource(R.string.bill_fetch_error)
             }
