@@ -343,7 +343,7 @@ fun BillDetailScreen(nav: NavController, states: List<MeterState>?, billId: Long
                     OutlinedButton(onClick = { scope.launch { app.repo.saveBill(b.copy(paidAmount = null)); BillAlerts.scheduleAll(ctx) } }) { Text(stringResource(R.string.mark_unpaid)) }
                 }
                 if (s.meter.referenceNo.isNotBlank() && (PitcBill.pagePath(s.meter.company) != null || com.kodawick.smartmeterpak.core.GasBill.pageUrl(s.meter.company, "") != null)) {
-                    OutlinedButton(onClick = { nav.navigate(Routes.fetch(s.meter.company, "refno", s.meter.referenceNo, "", s.meter.id)) }) {
+                    OutlinedButton(onClick = { nav.navigate(Routes.checkOnline(s.meter.company, s.isGas, s.meter.referenceNo, s.meter.id)) }) {
                         Icon(Icons.Filled.CloudDownload, null)
                         Spacer(Modifier.width(6.dp))
                         Text(stringResource(R.string.check_online_short))

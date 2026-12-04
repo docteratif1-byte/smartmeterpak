@@ -197,7 +197,7 @@ fun MeterEditScreen(nav: NavController, meterId: Long?) {
             }
 
             ListItem(
-                headlineContent = { Text(stringResource(R.string.company)) },
+                headlineContent = { Text(stringResource(if (isGas) R.string.gas_company else R.string.company)) },
                 supportingContent = { Text(tariff.company(company).code + " · " + companyName(tariff.company(company))) },
                 leadingContent = { CompanyBadge(company, 36.dp) },
                 modifier = Modifier.clickable { showCompanies = true },

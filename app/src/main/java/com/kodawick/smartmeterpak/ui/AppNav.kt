@@ -32,6 +32,10 @@ object Routes {
     fun bill(id: Long) = "bill/$id"
     fun history(id: Long) = "history?meter=$id"
     fun fetch(company: String, mode: String, value: String, ru: String, meterId: Long) = "fetch/$company/$mode/$value?ru=$ru&meter=$meterId"
+
+    /** "Check online" for a saved connection: gas companies use their own bill page mode. */
+    fun checkOnline(company: String, isGas: Boolean, number: String, meterId: Long) =
+        fetch(company, if (isGas) "gas" else "refno", number, "", meterId)
     fun billDetail(id: Long) = "savedbill/$id"
     fun payBill(id: Long) = "savedbill/$id?pay=true"
     fun billNew(meterId: Long, editId: Long = -1L) = "billnew?meter=$meterId&edit=$editId"
@@ -88,7 +92,7 @@ fun AppNav(startRoute: String?) {
             BillFetchScreen(
                 nav, states,
                 company = a?.getString("company") ?: "LESCO",
-                mode = if (a?.getString("mode") == "appno") "appno" else "refno",
+                mode = a?.getString("mode").orEmpty(),
                 value = a?.getString("value").orEmpty().asciiDigits(),
                 ru = if (a?.getString("ru") == "R") "R" else "",
                 meterId = a?.getLong("meter") ?: -1L,

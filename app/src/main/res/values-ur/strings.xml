@@ -528,4 +528,6 @@
     <string name="pay_not_yet">ابھی نہیں</string>
     <string name="pay_marked">بل ادا شدہ لکھ دیا گیا</string>
     <string name="err_bad_number">یہ نمبر درست نہیں لگتا۔ دیکھ کر دوبارہ کوشش کریں۔</string>
+    <string name="gas_company">گیس کمپنی</string>
+    <string name="company_any">کمپنی</string>
 </resources>

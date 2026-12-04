@@ -39,6 +39,17 @@ class SecurityTest {
         assertFalse(FetchArgs.valid(t, "LESCO", "refno", "", ""))
     }
 
+    /** The meter card's and saved bill's "Check online" must pass the same checks (4 Dec: gas was refused). */
+    @Test
+    fun checkOnlineRoutesPassTheChecks() {
+        val t = app.tariff
+        for ((company, gas, number) in listOf(Triple("SNGPL", true, "92226914130"), Triple("SSGC", true, "1234567890"), Triple("LESCO", false, "04111112222222"))) {
+            val route = com.kodawick.smartmeterpak.ui.Routes.checkOnline(company, gas, number, 1)
+            val parts = route.substringBefore('?').split('/') // fetch / company / mode / value
+            assertTrue(route, FetchArgs.valid(t, parts[1], parts[2], parts[3], ""))
+        }
+    }
+
     @Test
     fun scriptValuesAreQuoted() {
         assertEquals("\"a'b\\\"c\"", FetchArgs.js("a'b\"c"))

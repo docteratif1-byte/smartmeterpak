@@ -175,7 +175,7 @@ fun CheckBillScreen(nav: NavController, states: List<MeterState>?) {
                     }
                 }
             }
-            SectionTitle(stringResource(R.string.company))
+            SectionTitle(stringResource(if (isGasCo) R.string.gas_company else R.string.company))
             ListItem(
                 headlineContent = { Text(company, fontWeight = FontWeight.SemiBold) },
                 supportingContent = { Text(companyName(tariff.company(company))) },
@@ -278,7 +278,7 @@ fun CompanyPicker(current: String, onPick: (String) -> Unit, onDismiss: () -> Un
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.company)) },
+        title = { Text(stringResource(if (gas == true) R.string.gas_company else if (gas == null) R.string.company_any else R.string.company)) },
         text = {
             Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState())) {
                 for (c in list) {

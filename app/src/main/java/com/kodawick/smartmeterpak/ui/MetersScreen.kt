@@ -276,7 +276,7 @@ private fun MeterCardBody(s: MeterState, nav: NavController) {
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (s.meter.referenceNo.isNotBlank() && (PitcBill.pagePath(s.meter.company) != null || GasBill.pageUrl(s.meter.company, "") != null)) {
-                    TextButton(onClick = { nav.navigate(Routes.fetch(s.meter.company, "refno", s.meter.referenceNo, "", s.meter.id)) }) {
+                    TextButton(onClick = { nav.navigate(Routes.checkOnline(s.meter.company, s.isGas, s.meter.referenceNo, s.meter.id)) }) {
                         Icon(Icons.Filled.CloudDownload, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
                         Text(str(R.string.check_online_short))

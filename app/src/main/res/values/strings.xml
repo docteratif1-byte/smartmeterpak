@@ -542,4 +542,6 @@
     <string name="pay_not_yet">Not yet</string>
     <string name="pay_marked">Bill marked as paid</string>
     <string name="err_bad_number">This number does not look right. Check it and try again.</string>
+    <string name="gas_company">Gas company</string>
+    <string name="company_any">Company</string>
 </resources>
