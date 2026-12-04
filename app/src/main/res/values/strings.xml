@@ -544,4 +544,8 @@
     <string name="err_bad_number">This number does not look right. Check it and try again.</string>
     <string name="gas_company">Gas company</string>
     <string name="company_any">Company</string>
+    <string name="sngpl_captcha_note">SNGPL\'s page asks you to type the letters shown in a picture and tap Submit. Smart Meter Pak fills in your number and then reads the bill.</string>
+    <string name="sngpl_type_captcha">Your number is filled in. Type the letters from the picture on the page, then tap Submit.</string>
+    <string name="sngpl_captcha_wrong">The letters did not match. Type the new letters from the picture, then tap Submit.</string>
+    <string name="sngpl_open_form">Open the bill form on SNGPL\'s page. Your consumer number is copied: paste it, type the letters from the picture and tap Submit.</string>
 </resources>

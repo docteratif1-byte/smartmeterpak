@@ -530,4 +530,8 @@
     <string name="err_bad_number">یہ نمبر درست نہیں لگتا۔ دیکھ کر دوبارہ کوشش کریں۔</string>
     <string name="gas_company">گیس کمپنی</string>
     <string name="company_any">کمپنی</string>
+    <string name="sngpl_captcha_note">SNGPL کا صفحہ آپ سے تصویر میں لکھے حروف ٹائپ کر کے Submit دبانے کو کہتا ہے۔ Smart Meter Pak آپ کا نمبر خود لکھ دیتا ہے اور پھر بل پڑھ لیتا ہے۔</string>
+    <string name="sngpl_type_captcha">آپ کا نمبر لکھ دیا گیا ہے۔ صفحے پر تصویر والے حروف لکھیں، پھر Submit دبائیں۔</string>
+    <string name="sngpl_captcha_wrong">حروف درست نہیں تھے۔ تصویر کے نئے حروف لکھیں، پھر Submit دبائیں۔</string>
+    <string name="sngpl_open_form">SNGPL کے صفحے پر بل والا فارم کھولیں۔ آپ کا کنزیومر نمبر کاپی ہو گیا ہے: اسے پیسٹ کریں، تصویر والے حروف لکھیں اور Submit دبائیں۔</string>
 </resources>

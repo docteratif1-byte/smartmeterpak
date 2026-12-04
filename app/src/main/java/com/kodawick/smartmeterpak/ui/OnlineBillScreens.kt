@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -192,9 +193,11 @@ fun CheckBillScreen(nav: NavController, states: List<MeterState>?) {
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                if (company == "SSGC") {
-                    Text(stringResource(R.string.ssgc_captcha_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+                Text(
+                    stringResource(if (company == "SSGC") R.string.ssgc_captcha_note else R.string.sngpl_captcha_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 Button(
                     onClick = { nav.navigate(Routes.fetch(company, "gas", number, "", meterId)) },
                     enabled = number.length in 8..13,
@@ -345,6 +348,30 @@ private fun ssgcFillScript(value: String) = """
 })()
 """.trimIndent()
 
+/**
+ * SNGPL: puts the consumer number in SNGPL's bill form and moves to the captcha box; the user types the
+ * letters from the picture and taps Submit. The app never reads or fills the captcha.
+ * Returns 'ok' (number filled, captcha box found), 'nocaptcha' (number filled) or 'noform'.
+ */
+private fun sngplFillScript(value: String) = """
+(function(){
+  function key(e){ return ((e.name||'')+' '+(e.id||'')+' '+(e.placeholder||'')+' '+(e.getAttribute('aria-label')||'')).toLowerCase(); }
+  var inputs=[].slice.call(document.querySelectorAll('input')).filter(function(e){
+    var t=(e.getAttribute('type')||'text').toLowerCase();
+    return (t==='text'||t==='number'||t==='tel'||t==='search') && !e.disabled && e.offsetParent!==null;
+  });
+  var cap=inputs.filter(function(e){ return /captcha|answer|verif|security|code/.test(key(e)); })[0];
+  var num=inputs.filter(function(e){ return e!==cap && /consum|account|acc|ref|customer|cons/.test(key(e)); })[0];
+  if(!num && cap){ num=inputs.filter(function(e){ return e!==cap; })[0]; }
+  if(!num) return 'noform';
+  num.value=${FetchArgs.js(value)};
+  num.dispatchEvent(new Event('input',{bubbles:true})); num.dispatchEvent(new Event('change',{bubbles:true}));
+  if(cap){ cap.scrollIntoView({block:'center'}); cap.focus(); return 'ok'; }
+  num.scrollIntoView({block:'center'});
+  return 'nocaptcha';
+})()
+""".trimIndent()
+
 /** Runs [GAS_EXTRACT_SCRIPT] and parses a gas bill. */
 fun readGasBill(web: WebView, onResult: (FetchedBill?, String) -> Unit) {
     web.evaluateJavascript(GAS_EXTRACT_SCRIPT) { raw ->
@@ -441,6 +468,8 @@ private fun BillFetchContent(nav: NavController, states: List<MeterState>?, comp
     var bill by remember { mutableStateOf<FetchedBill?>(null) }
     var showReview by remember { mutableStateOf(false) }
     var attempt by remember { mutableStateOf(0) }
+    var captchaWrong by remember { mutableStateOf(false) }
+    var formMissing by remember { mutableStateOf(false) }
     val isGasCo = app.tariff.isGas(company)
     val path = PitcBill.pagePath(company) ?: "bill"
     val url = if (isGasCo) GasBill.pageUrl(company, value) ?: "https://www.sngpl.com.pk/" else "${PitcBill.ORIGIN}/$path"
@@ -465,28 +494,37 @@ private fun BillFetchContent(nav: NavController, states: List<MeterState>?, comp
     }
     DisposableEffect(Unit) { onDispose { web.stopLoading(); web.destroy() } }
 
+    fun fillGasForm(onDone: (String) -> Unit) {
+        val script = if (company == "SSGC") ssgcFillScript(value) else sngplFillScript(value)
+        web.evaluateJavascript(script) { r -> onDone(r ?: "") }
+    }
+
     fun onGasPage() {
-        when (phase) {
-            FetchPhase.LOADING -> if (company == "SSGC") {
-                web.evaluateJavascript(ssgcFillScript(value)) { r -> if (r?.contains("ok") == true) phase = FetchPhase.WAIT_USER }
-            } else {
-                phase = FetchPhase.SUBMITTED
-                onGasPage()
-            }
-            FetchPhase.SUBMITTED, FetchPhase.WAIT_USER -> web.postDelayed({
-                readGasBill(web) { b, text ->
-                    if (b != null && b.isUsable && GasBill.looksLikeBill(text)) {
+        // Every page: a bill is read; SNGPL's "Invalid Captcha" goes back to the form; a form is filled again.
+        web.postDelayed({
+            readGasBill(web) { b, text ->
+                when {
+                    b != null && b.isUsable && GasBill.looksLikeBill(text) -> {
                         bill = b; phase = FetchPhase.DONE; showReview = true
-                    } else if (phase == FetchPhase.SUBMITTED) {
-                        phase = FetchPhase.NOT_FOUND
-                    } else if (company == "SSGC") {
-                        // Back on the form (wrong number or the robot check failed): fill it again.
-                        web.evaluateJavascript(ssgcFillScript(value), null)
+                    }
+                    company == "SNGPL" && GasBill.captchaRejected(text) -> {
+                        if (phase == FetchPhase.WAIT_USER) captchaWrong = true
+                        phase = FetchPhase.LOADING
+                        web.loadUrl(GasBill.SNGPL_FORM)
+                    }
+                    else -> fillGasForm { r ->
+                        when {
+                            r.contains("ok") || r.contains("nocaptcha") -> { formMissing = false; phase = FetchPhase.WAIT_USER }
+                            phase == FetchPhase.LOADING -> {
+                                // Not the form (SNGPL may have moved it): the user opens it on SNGPL's site and pastes the number.
+                                Payments.copy(ctx, ctx.getString(R.string.gas_consumer_no), value)
+                                formMissing = true; phase = FetchPhase.WAIT_USER
+                            }
+                        }
                     }
                 }
-            }, 900)
-            else -> Unit
-        }
+            }
+        }, 700)
     }
 
     fun onPage() {
@@ -528,7 +566,7 @@ private fun BillFetchContent(nav: NavController, states: List<MeterState>?, comp
         phase = FetchPhase.LOADING
         web.loadUrl(url)
         delay(45_000)
-        // The SSGC robot check waits for the user, so it has no time limit.
+        // The gas companies' robot checks wait for the user, so they have no time limit.
         if (phase == FetchPhase.LOADING || phase == FetchPhase.SUBMITTED) phase = FetchPhase.ERROR
     }
 
@@ -536,7 +574,14 @@ private fun BillFetchContent(nav: NavController, states: List<MeterState>?, comp
         Column(Modifier.padding(pad).fillMaxSize()) {
             val (bg, msg) = when (phase) {
                 FetchPhase.LOADING, FetchPhase.SUBMITTED -> MaterialTheme.colorScheme.surfaceContainer to stringResource(R.string.fetching_bill)
-                FetchPhase.WAIT_USER -> MaterialTheme.colorScheme.tertiaryContainer to stringResource(R.string.gas_tick_robot)
+                FetchPhase.WAIT_USER -> MaterialTheme.colorScheme.tertiaryContainer to stringResource(
+                    when {
+                        company == "SSGC" -> R.string.gas_tick_robot
+                        formMissing -> R.string.sngpl_open_form
+                        captchaWrong -> R.string.sngpl_captcha_wrong
+                        else -> R.string.sngpl_type_captcha
+                    },
+                )
                 FetchPhase.DONE -> MaterialTheme.colorScheme.secondaryContainer to stringResource(R.string.bill_found)
                 FetchPhase.NOT_FOUND -> warnColors(false).first to stringResource(R.string.bill_not_found)
                 FetchPhase.ERROR -> warnColors(true).first to stringResource(R.string.bill_fetch_error)
@@ -569,7 +614,8 @@ private fun BillFetchContent(nav: NavController, states: List<MeterState>?, comp
                     }
                 }
             }
-            AndroidView(factory = { web }, modifier = Modifier.fillMaxWidth().weight(1f))
+            // imePadding: the page shrinks above the keyboard, so the captcha box stays in view while typing.
+            AndroidView(factory = { web }, modifier = Modifier.fillMaxWidth().weight(1f).imePadding())
         }
     }
 

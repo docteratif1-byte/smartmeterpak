@@ -127,10 +127,17 @@ object GasRules {
 object GasBill {
     /** SNGPL shows the bill straight from this address; SSGC asks the user to tick a "not a robot" box first. */
     fun pageUrl(company: String, number: String): String? = when (company) {
-        "SNGPL" -> "https://www.sngpl.com.pk/viewbill?proc=viewbill&contype=NewCon&mdids=85&consumer=$number"
+        // SNGPL's bill form (consumer number + picture captcha). Since Dec 2026 its direct bill link answers
+        // "Invalid Captcha", so the user types the captcha letters on SNGPL's own page and submits.
+        "SNGPL" -> SNGPL_FORM
         "SSGC" -> "https://viewbill.ssgc.com.pk/web/"
         else -> null
     }
+
+    const val SNGPL_FORM = "https://www.sngpl.com.pk/login.jsp?mdids=85"
+
+    /** The page says the captcha letters were wrong. */
+    fun captchaRejected(text: String): Boolean = Regex("invalid\\s*captcha|captcha\\s*(is\\s*)?(invalid|incorrect|wrong)", RegexOption.IGNORE_CASE).containsMatchIn(text)
 
     fun looksLikeBill(text: String): Boolean {
         val t = text.lowercase()

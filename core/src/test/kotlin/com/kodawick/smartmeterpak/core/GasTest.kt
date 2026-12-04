@@ -174,7 +174,10 @@ class GasTest {
 
     @Test
     fun pageAddresses() {
-        assertTrue(GasBill.pageUrl("SNGPL", "12345678901")!!.endsWith("consumer=12345678901"))
+        assertEquals(GasBill.SNGPL_FORM, GasBill.pageUrl("SNGPL", "12345678901"))
+        assertTrue(GasBill.captchaRejected("Invalid Captcha"))
+        assertTrue(GasBill.captchaRejected("The captcha is incorrect"))
+        assertTrue(!GasBill.captchaRejected("Payable within due date 3,530"))
         assertEquals("https://viewbill.ssgc.com.pk/web/", GasBill.pageUrl("SSGC", "1"))
         assertNull(GasBill.pageUrl("LESCO", "1"))
     }
