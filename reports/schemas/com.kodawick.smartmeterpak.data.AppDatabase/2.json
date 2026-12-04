@@ -1,0 +1,445 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "c3913f72d7b97edff60128d97a9dd513",
+    "entities": [
+      {
+        "tableName": "meters",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `company` TEXT NOT NULL, `type` TEXT NOT NULL, `loadKw` REAL NOT NULL, `threePhase` INTEGER NOT NULL, `timeOfUse` INTEGER NOT NULL, `printedStatus` TEXT NOT NULL, `filer` INTEGER NOT NULL, `salesTaxRegistered` INTEGER NOT NULL, `electricityDuty` INTEGER NOT NULL, `meterRent` REAL NOT NULL, `cycleDays` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `referenceNo` TEXT NOT NULL, `customerId` TEXT NOT NULL, `meterNo` TEXT NOT NULL, `budgetUnits` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL, `utility` TEXT NOT NULL, `gcv` REAL NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "company",
+            "columnName": "company",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "type",
+            "columnName": "type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "loadKw",
+            "columnName": "loadKw",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "threePhase",
+            "columnName": "threePhase",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timeOfUse",
+            "columnName": "timeOfUse",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "printedStatus",
+            "columnName": "printedStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "filer",
+            "columnName": "filer",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "salesTaxRegistered",
+            "columnName": "salesTaxRegistered",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "electricityDuty",
+            "columnName": "electricityDuty",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "meterRent",
+            "columnName": "meterRent",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cycleDays",
+            "columnName": "cycleDays",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "referenceNo",
+            "columnName": "referenceNo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "customerId",
+            "columnName": "customerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "meterNo",
+            "columnName": "meterNo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "budgetUnits",
+            "columnName": "budgetUnits",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sortOrder",
+            "columnName": "sortOrder",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "utility",
+            "columnName": "utility",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gcv",
+            "columnName": "gcv",
+            "affinity": "REAL",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "readings",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `meterId` INTEGER NOT NULL, `epochDay` INTEGER NOT NULL, `value` INTEGER NOT NULL, `peakValue` INTEGER, `isBill` INTEGER NOT NULL, `note` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, FOREIGN KEY(`meterId`) REFERENCES `meters`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "meterId",
+            "columnName": "meterId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "epochDay",
+            "columnName": "epochDay",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "peakValue",
+            "columnName": "peakValue",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "isBill",
+            "columnName": "isBill",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "note",
+            "columnName": "note",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_readings_meterId",
+            "unique": false,
+            "columnNames": [
+              "meterId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_readings_meterId` ON `${TABLE_NAME}` (`meterId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "meters",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "meterId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "months",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `meterId` INTEGER NOT NULL, `yearMonth` TEXT NOT NULL, `units` INTEGER NOT NULL, `fromReadings` INTEGER NOT NULL, FOREIGN KEY(`meterId`) REFERENCES `meters`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "meterId",
+            "columnName": "meterId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "yearMonth",
+            "columnName": "yearMonth",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "units",
+            "columnName": "units",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fromReadings",
+            "columnName": "fromReadings",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_months_meterId_yearMonth",
+            "unique": true,
+            "columnNames": [
+              "meterId",
+              "yearMonth"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_months_meterId_yearMonth` ON `${TABLE_NAME}` (`meterId`, `yearMonth`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "meters",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "meterId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "bills",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `meterId` INTEGER NOT NULL, `billMonth` TEXT NOT NULL, `units` INTEGER, `amount` REAL NOT NULL, `payableAfterDue` REAL, `dueDay` INTEGER, `issueDay` INTEGER, `readingDay` INTEGER, `previousReading` INTEGER, `presentReading` INTEGER, `currentBill` REAL, `arrears` REAL, `taxes` REAL, `fpa` REAL, `lateSurcharge` REAL, `consumerName` TEXT NOT NULL, `source` TEXT NOT NULL, `retrievedAt` INTEGER NOT NULL, `paidAmount` REAL, FOREIGN KEY(`meterId`) REFERENCES `meters`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "meterId",
+            "columnName": "meterId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "billMonth",
+            "columnName": "billMonth",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "units",
+            "columnName": "units",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "amount",
+            "columnName": "amount",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payableAfterDue",
+            "columnName": "payableAfterDue",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "dueDay",
+            "columnName": "dueDay",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "issueDay",
+            "columnName": "issueDay",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "readingDay",
+            "columnName": "readingDay",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "previousReading",
+            "columnName": "previousReading",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "presentReading",
+            "columnName": "presentReading",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "currentBill",
+            "columnName": "currentBill",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "arrears",
+            "columnName": "arrears",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "taxes",
+            "columnName": "taxes",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "fpa",
+            "columnName": "fpa",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "lateSurcharge",
+            "columnName": "lateSurcharge",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "consumerName",
+            "columnName": "consumerName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "source",
+            "columnName": "source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "retrievedAt",
+            "columnName": "retrievedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "paidAmount",
+            "columnName": "paidAmount",
+            "affinity": "REAL"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_bills_meterId_billMonth",
+            "unique": true,
+            "columnNames": [
+              "meterId",
+              "billMonth"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_bills_meterId_billMonth` ON `${TABLE_NAME}` (`meterId`, `billMonth`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "meters",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "meterId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c3913f72d7b97edff60128d97a9dd513')"
+    ]
+  }
+}

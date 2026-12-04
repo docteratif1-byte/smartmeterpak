@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kodawick.smartmeterpak.InputTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-04T08:16:35.145Z" hostname="runnervm5g69j" time="0.029">
+  <properties/>
+  <testcase name="startRoutes" classname="com.kodawick.smartmeterpak.InputTest" time="0.028"/>
+  <testcase name="urduDigitsBecomeAscii" classname="com.kodawick.smartmeterpak.InputTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

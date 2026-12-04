@@ -1,0 +1,189 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:processResources
+> Task :core:processTestResources NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig FROM-CACHE
+> Task :app:generateDebugResValues FROM-CACHE
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :app:processDebugMainManifest FROM-CACHE
+> Task :app:processDebugManifest FROM-CACHE
+> Task :app:processDebugManifestForPackage FROM-CACHE
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :app:prePreviewBuild UP-TO-DATE
+> Task :app:parseDebugLocalResources
+> Task :app:mergePreviewJniLibFolders
+> Task :app:buildKotlinToolingMetadata
+> Task :app:generatePreviewBuildConfig FROM-CACHE
+> Task :app:mergeDebugResources
+> Task :app:checkPreviewAarMetadata
+> Task :app:checkPreviewDuplicateClasses
+> Task :app:generatePreviewResValues FROM-CACHE
+> Task :app:mapPreviewSourceSetPaths
+> Task :app:generatePreviewResources
+> Task :app:processDebugResources
+> Task :app:packagePreviewResources
+> Task :app:parsePreviewLocalResources FROM-CACHE
+> Task :app:createPreviewCompatibleScreenManifests
+> Task :app:extractDeepLinksPreview FROM-CACHE
+> Task :app:processPreviewMainManifest FROM-CACHE
+> Task :app:processPreviewManifest FROM-CACHE
+> Task :app:processPreviewManifestForPackage FROM-CACHE
+> Task :app:javaPreCompilePreview FROM-CACHE
+> Task :app:extractProguardFiles
+> Task :app:mergePreviewStartupProfile
+> Task :app:mergePreviewShaders
+> Task :app:compilePreviewShaders NO-SOURCE
+> Task :app:generatePreviewAssets UP-TO-DATE
+> Task :app:mergePreviewArtProfile
+> Task :app:mergePreviewAssets
+> Task :app:compressPreviewAssets FROM-CACHE
+> Task :app:extractPreviewVersionControlInfo
+> Task :app:collectPreviewDependencies
+> Task :app:sdkPreviewDependencyData
+> Task :app:mergePreviewResources
+> Task :app:validateSigningPreview
+> Task :app:writePreviewAppMetadata
+> Task :app:writePreviewSigningConfigVersions
+> Task :app:processPreviewResources
+> Task :core:compileKotlin
+> Task :core:compileJava NO-SOURCE
+> Task :core:classes
+> Task :core:jar
+> Task :app:mergePreviewNativeLibs
+
+> Task :app:stripPreviewDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:extractPreviewNativeSymbolTables FROM-CACHE
+> Task :app:mergePreviewNativeDebugMetadata NO-SOURCE
+> Task :core:compileTestKotlin
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :core:test
+> Task :app:kspDebugKotlin
+> Task :app:kspPreviewKotlin
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/smartmeterpak/smartmeterpak/app/src/main/java/com/kodawick/smartmeterpak/ui/SavedBillsScreens.kt:275:30 Condition is always 'true'.
+w: file:///home/runner/work/smartmeterpak/smartmeterpak/app/src/main/java/com/kodawick/smartmeterpak/ui/SavedBillsScreens.kt:282:26 Condition is always 'false'.
+w: file:///home/runner/work/smartmeterpak/smartmeterpak/app/src/main/java/com/kodawick/smartmeterpak/ui/SavedBillsScreens.kt:358:33 Condition is always 'true'.
+
+> Task :app:compilePreviewKotlin
+w: file:///home/runner/work/smartmeterpak/smartmeterpak/app/src/main/java/com/kodawick/smartmeterpak/ui/SavedBillsScreens.kt:275:30 Condition is always 'true'.
+w: file:///home/runner/work/smartmeterpak/smartmeterpak/app/src/main/java/com/kodawick/smartmeterpak/ui/SavedBillsScreens.kt:282:26 Condition is always 'false'.
+w: file:///home/runner/work/smartmeterpak/smartmeterpak/app/src/main/java/com/kodawick/smartmeterpak/ui/SavedBillsScreens.kt:358:33 Condition is always 'true'.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:processDebugJavaRes
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:compilePreviewJavaWithJavac
+> Task :app:mergePreviewGeneratedProguardFiles
+> Task :app:processPreviewJavaRes
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:expandPreviewArtProfileWildcards
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:mergePreviewJavaResource
+> Task :app:testDebugUnitTest
+> Task :app:minifyPreviewWithR8
+> Task :app:compilePreviewArtProfile
+> Task :app:convertShrunkResourcesToBinaryPreview
+> Task :app:optimizePreviewResources
+> Task :app:packagePreview
+> Task :app:createPreviewApkListingFileRedirect
+> Task :app:assemblePreview
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796372111131.json
+
+BUILD SUCCESSFUL in 3m 11s
+77 actionable tasks: 59 executed, 18 from cache
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileKotlin UP-TO-DATE
+> Task :core:compileJava NO-SOURCE
+> Task :core:processResources UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateReleaseBuildConfig FROM-CACHE
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:generateReleaseResValues FROM-CACHE
+> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:parseReleaseLocalResources FROM-CACHE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease FROM-CACHE
+> Task :app:processReleaseMainManifest FROM-CACHE
+> Task :app:processReleaseManifest FROM-CACHE
+> Task :app:processReleaseManifestForPackage FROM-CACHE
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseArtProfile
+> Task :app:writeReleaseAppMetadata
+> Task :app:mergeReleaseNativeLibs
+> Task :app:collectReleaseDependencies
+> Task :app:mergeReleaseResources
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:configureReleaseDependencies
+> Task :app:extractReleaseNativeSymbolTables FROM-CACHE
+> Task :app:parseReleaseIntegrityConfig FROM-CACHE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:sdkReleaseDependencyData
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:processReleaseResources
+> Task :app:kspReleaseKotlin
+> Task :app:compileReleaseKotlin
+w: file:///home/runner/work/smartmeterpak/smartmeterpak/app/src/main/java/com/kodawick/smartmeterpak/ui/SavedBillsScreens.kt:275:30 Condition is always 'true'.
+w: file:///home/runner/work/smartmeterpak/smartmeterpak/app/src/main/java/com/kodawick/smartmeterpak/ui/SavedBillsScreens.kt:282:26 Condition is always 'false'.
+w: file:///home/runner/work/smartmeterpak/smartmeterpak/app/src/main/java/com/kodawick/smartmeterpak/ui/SavedBillsScreens.kt:358:33 Condition is always 'true'.
+
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:processReleaseJavaRes
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:mergeReleaseJavaResource
+> Task :app:minifyReleaseWithR8
+> Task :app:buildReleasePreBundle
+> Task :app:convertShrunkResourcesToBinaryRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:optimizeReleaseResources
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+> Task :app:packageReleaseBundle
+> Task :app:signReleaseBundle
+> Task :app:produceReleaseBundleIdeListingFile
+> Task :app:createReleaseBundleListingFileRedirect
+> Task :app:bundleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796372300572.json
+
+BUILD SUCCESSFUL in 2m 47s
+55 actionable tasks: 39 executed, 11 from cache, 5 up-to-date

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kodawick.smartmeterpak.core.CategoryRulesTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-04T08:15:44.783Z" hostname="runnervm5g69j" time="0.034">
+  <properties/>
+  <testcase name="shortHistoryFallsBackToPrintedStatus" classname="com.kodawick.smartmeterpak.core.CategoryRulesTest" time="0.018"/>
+  <testcase name="sixMonthsWithinLimitIsProtected" classname="com.kodawick.smartmeterpak.core.CategoryRulesTest" time="0.002"/>
+  <testcase name="thisMonthOverLimit" classname="com.kodawick.smartmeterpak.core.CategoryRulesTest" time="0.003"/>
+  <testcase name="lifelineOnlyWithinLimits" classname="com.kodawick.smartmeterpak.core.CategoryRulesTest" time="0.003"/>
+  <testcase name="oneMonthOverLimitMeansSixUnprotectedBills" classname="com.kodawick.smartmeterpak.core.CategoryRulesTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
