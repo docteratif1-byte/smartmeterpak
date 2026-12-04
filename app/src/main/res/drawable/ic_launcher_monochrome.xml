@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon version of the gauge mark (single colour). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M34.95,67 A22,22 0 1,1 73.05,67"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M55.91,57.1 L62.5,41.3 L52.09,54.9 Z"
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.2"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M54,51.5a4.5,4.5 0 1,1 0,9a4.5,4.5 0 1,1 0,-9"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M55.6,63.2 L49.8,71 L53.6,71 L52.4,76.6 L58.6,68.4 L54.8,68.4 L56.8,63.2 Z"
+        android:fillColor="#FFFFFF" />
+</vector>

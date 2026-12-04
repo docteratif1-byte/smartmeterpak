@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "tariffVersion": "2026.11.22",
+  "checkedOn": "2026-11-22",
+  "validFrom": "2026-02-12",
+  "notice": "Estimates only. Rates are from NEPRA and DISCO publications listed under sources. Your actual bill can differ (reading days, rounding, arrears, local charges). Not affiliated with any electricity company.",
+
+  "sources": [
+    { "id": "ogra-gas-2025", "title": "Domestic consumers sale prices and minimum charges effective 1 July 2025 (OGRA notification of 29 June 2025)", "publisher": "SSGC, citing OGRA", "url": "https://www.ssgc.com.pk/web/?page_id=103", "date": "2025-07-01" },
+    { "id": "ogra-gas-fixed-2025", "title": "50pc increase in fixed gas charges notified for domestic consumers (Rs 600 protected; Rs 1,500 and Rs 3,000 non-protected)", "publisher": "Dawn", "url": "https://www.dawn.com/news/1921016/50pc-increase-in-fixed-gas-charges-notified-for-domestic-consumers", "date": "2025-06-29" },
+    { "id": "gas-fy27-unchanged", "title": "Govt keeps gas tariffs unchanged for 2026-27 despite Ogra cut in prescribed prices", "publisher": "Profit (Pakistan Today)", "url": "https://profit.pakistantoday.com.pk/2026/07/07/govt-keeps-gas-tariffs-unchanged-despite-ogra-cut-in-prescribed-prices", "date": "2026-07-07" },
+    { "id": "gas-bill-practice", "title": "Sui gas bill charges explained: meter rent Rs 40, 18% GST on the bill, MMBTU from hm3 and GCV (unofficial guide; check your own bill)", "publisher": "SuiGas.com.pk (unofficial)", "url": "https://suigas.com.pk/blog/sui-gas-bill-charges-explained", "date": "2026-11-22" },
+    { "id": "gas-uniform-proposal", "title": "Govt moves to replace 12-slab gas tariff with uniform rate (proposal, not yet notified)", "publisher": "Geo News", "url": "https://www.geo.tv/latest/679554-govt-moves-to-replace-12-slab-gas-tariff-with-uniform-rate", "date": "2026-08-28" },
+    { "id": "sro279", "title": "S.R.O. 279(I)/2026 – notifies NEPRA decision of 11 Feb 2026 on rationalization of tariff of XWDISCOs and K-Electric (schedule of tariff A-1, A-2)", "publisher": "Ministry of Energy (Power Division) / NEPRA", "url": "https://www.nepra.org.pk/tariff/Tariff/Ex-WAPDA%20DISCOS/2026/TRF-100%20XWDISCOS%20AND%20KE%20RATIONALIZATION%20OF%20TARIFF%2011-02-2026%202935-57.pdf", "date": "2026-02-12" },
+    { "id": "iesco-guide", "title": "IESCO Tariff Guide – A-1 Residential and A-2 Commercial schedule as per S.R.O. 279(I)/2026", "publisher": "IESCO", "url": "https://www.iesco.com.pk/tariff-guide", "date": "2026-11-20" },
+    { "id": "ke-faq", "title": "K-Electric FAQ – SRO 279(I)/2026 tariff and per-kW fixed charges apply to K-Electric customers", "publisher": "K-Electric", "url": "https://ke.com.pk/faqs/", "date": "2026-02-12" },
+    { "id": "fca-sep-2026", "title": "NEPRA decision – Fuel Charges Adjustment for September 2026 (Rs 2.3673/kWh, billed in November 2026); not applicable to lifeline, EV charging stations and prepaid consumers", "publisher": "NEPRA", "url": "https://nepra.org.pk/tariff/Distribution%20LESCO.php", "date": "2026-11-06" },
+    { "id": "qta-q2-2026", "title": "S.R.O. 1501(I)/2026 – periodic (quarterly) adjustment for Q2 CY2026 (Rs 0.5194/kWh, billed September–November 2026)", "publisher": "NEPRA", "url": "https://nepra.org.pk/tariff/Distribution%20LESCO.php", "date": "2026-09-07" },
+    { "id": "fcs-2023", "title": "Financing Cost (FC) surcharge Rs 3.23/kWh under NEPRA's 2023 decision; protected residential consumers Rs 1.43/kWh; lifeline exempt", "publisher": "NEPRA via The News", "url": "https://www.thenews.com.pk/print/1089372-rs2-6tr-power-sector-liabilities-power-consumers-to-be-billed-surcharge-to-collect-rs335bn-in-fy24", "date": "2023-09-01" },
+    { "id": "sales-tax-act", "title": "Sales Tax Act 1990 – general sales tax 18% on electricity", "publisher": "FBR", "url": "https://www.fbr.gov.pk", "date": "2026-07-01" },
+    { "id": "ed-punjab-2026", "title": "Punjab Electricity Duty Rules 2026 – domestic consumers exempt; duty only above 500 kVA", "publisher": "Government of Punjab via ProPakistani", "url": "https://propakistani.pk/2026/06/01/punjab-reportedly-approves-tax-on-generators-and-solar-systems/", "date": "2026-06-01" },
+    { "id": "ed-federal-2025", "title": "Power Division decision to stop collecting provincial electricity duty through bills from July 2025", "publisher": "Power Division via Profit", "url": "https://profit.pakistantoday.com.pk/2025/07/01/govt-abolishes-electricity-duty-on-bills-offers-relief-to-consumers", "date": "2025-07-01" },
+    { "id": "lesco-apr-2026", "title": "Real LESCO bill, April 2026, 228 units – still showed 1.5% electricity duty (used as a test case)", "publisher": "Pakistan Observer", "url": "https://pakobserver.net/lesco-consumers-pay-nine-different-charges-taxes-on-228-unit-bill/", "date": "2026-05-18" },
+    { "id": "itax-235", "title": "Income Tax Ordinance 2001, section 235 and Tenth Schedule – withholding tax on electricity bills", "publisher": "FBR via K-Electric notice", "url": "https://www.ke.com.pk/?p=10942", "date": "2021-08-05" },
+    { "id": "sro1222", "title": "FBR S.R.O. 1222(I)/2021 – extra sales tax on unregistered commercial consumers (5% to 17% by bill amount)", "publisher": "FBR", "url": "https://download1.fbr.gov.pk/SROs/20219172293046818SRONOS.1222AND1223OF2021BOTHDATED17.09.2021.pdf", "date": "2021-09-17" },
+    { "id": "further-tax", "title": "Sales Tax Act 1990 s.3(1A) – further tax 4% on supplies to unregistered persons", "publisher": "FBR via TaxationPk", "url": "https://taxationpk.com/tax-rates-of-electricity-telephone-bills-in-pakistan/", "date": "2026-07-01" },
+    { "id": "ptv-fee-2025", "title": "Rs 35 PTV fee removed from electricity bills", "publisher": "Power Division via Profit", "url": "https://profit.pakistantoday.com.pk/2025/07/01/govt-abolishes-electricity-duty-on-bills-offers-relief-to-consumers", "date": "2025-07-01" },
+    { "id": "pending-dec-2026", "title": "NEPRA weighing FCA Rs 2.88 (October 2026) and QTA Rs 1.34 for December 2026–February 2027 bills (not yet decided)", "publisher": "The Nation", "url": "https://www.nation.com.pk/18-Nov-2026/power-bills-set-rise-nepra-weighs-rs4-22-per-unit-hike", "date": "2026-11-18" },
+    { "id": "protected-250", "title": "Power Minister: plan to raise protected limit from 200 to 250 units (not notified)", "publisher": "24 News", "url": "https://www.24newshd.tv/27-Oct-2026/govt-plans-raise-threshold-protected-power-consumers-250-units-senate-informed", "date": "2026-10-27" },
+    { "id": "lps-2024", "title": "NEPRA late payment surcharge: 5% if paid within 3 days after the due date, 10% after that", "publisher": "NEPRA via Profit", "url": "https://profit.pakistantoday.com.pk/2024/10/21/nepra-imposes-new-slabs-on-consumers-for-late-payments/", "date": "2024-10-21" },
+    { "id": "protected-proposal-2026", "title": "Proposal (not notified): protected consumers would no longer lose status for one month above 200 units", "publisher": "UrduPoint", "url": "https://www.urdupoint.com/en/pakistan/protected-consumers-200-electricity-units-2256778.html", "date": "2026-09-21" },
+    { "id": "subsidy-qr-2026", "title": "Power Minister: protected subsidy continues; eligible consumers register through PITC's QR-code system", "publisher": "Geo News", "url": "https://www.geo.tv/latest/666740-govt-rejects-reports-of-ending-electricity-subsidy-for-protected-users", "date": "2026-05-31" },
+    { "id": "bisp-2027", "title": "Government told IMF the 200-unit subsidy moves to BISP-targeted support from January 2027", "publisher": "Geo News", "url": "https://www.geo.tv/latest/663275-pakistan-assures-imf-of-ending-subsidy-for-200-unit-power-consumers", "date": "2026-05-07" }
+  ],
+
+  "gas": {
+    "source": "ogra-gas-2025",
+    "effective": "2025-07-01",
+    "note": "OGRA domestic sale prices (Rs per MMBTU), same for SNGPL and SSGC; unchanged for 2026-27. One preceding slab applies except above 4 hm3.",
+    "mmbtuDivisor": 281.7358,
+    "protectedWinterMaxHm3": 0.9,
+    "protected": [
+      { "upToHm3": 0.25, "rate": 200 }, { "upToHm3": 0.5, "rate": 250 }, { "upToHm3": 0.6, "rate": 300 }, { "upToHm3": 0.9, "rate": 350 }
+    ],
+    "nonProtected": [
+      { "upToHm3": 0.25, "rate": 500 }, { "upToHm3": 0.6, "rate": 850 }, { "upToHm3": 1.0, "rate": 1250 }, { "upToHm3": 1.5, "rate": 1450 },
+      { "upToHm3": 2.0, "rate": 1900 }, { "upToHm3": 3.0, "rate": 3300 }, { "upToHm3": 4.0, "rate": 3800 }, { "upToHm3": null, "rate": 4200 }
+    ],
+    "noPrecedingAboveHm3": 4.0,
+    "fixedSource": "ogra-gas-fixed-2025",
+    "fixedProtected": 600,
+    "fixedNonProtected": 1500,
+    "fixedNonProtectedHigh": 3000,
+    "fixedHighAboveHm3": 1.5,
+    "meterRent": 40,
+    "taxSource": "gas-bill-practice",
+    "gst": 0.18,
+    "lateSurcharge": 0.10,
+    "defaultGcv": 950,
+    "companies": [
+      { "code": "SNGPL", "name": "Sui Northern Gas Pipelines Limited", "nameUr": "سوئی ناردرن گیس پائپ لائنز لمیٹڈ", "area": "Punjab, Khyber Pakhtunkhwa, Islamabad, AJK and Gilgit-Baltistan", "province": "North", "gcv": 950 },
+      { "code": "SSGC", "name": "Sui Southern Gas Company Limited", "nameUr": "سوئی سدرن گیس کمپنی لمیٹڈ", "area": "Sindh and Balochistan", "province": "South", "gcv": 950 }
+    ]
+  },
+  "companies": [
+    { "code": "IESCO", "name": "Islamabad Electric Supply Company", "nameUr": "اسلام آباد الیکٹرک سپلائی کمپنی", "area": "Islamabad, Rawalpindi, Attock, Jhelum, Chakwal", "province": "ICT/Punjab", "electricityDutyDefault": false },
+    { "code": "LESCO", "name": "Lahore Electric Supply Company", "nameUr": "لاہور الیکٹرک سپلائی کمپنی", "area": "Lahore, Kasur, Sheikhupura, Nankana Sahib, Okara", "province": "Punjab", "electricityDutyDefault": false },
+    { "code": "FESCO", "name": "Faisalabad Electric Supply Company", "nameUr": "فیصل آباد الیکٹرک سپلائی کمپنی", "area": "Faisalabad, Sargodha, Jhang, Toba Tek Singh and nearby", "province": "Punjab", "electricityDutyDefault": false },
+    { "code": "GEPCO", "name": "Gujranwala Electric Power Company", "nameUr": "گوجرانوالہ الیکٹرک پاور کمپنی", "area": "Gujranwala, Sialkot, Gujrat and nearby", "province": "Punjab", "electricityDutyDefault": false },
+    { "code": "MEPCO", "name": "Multan Electric Power Company", "nameUr": "ملتان الیکٹرک پاور کمپنی", "area": "Multan, Bahawalpur, D.G. Khan and southern Punjab", "province": "Punjab", "electricityDutyDefault": false },
+    { "code": "PESCO", "name": "Peshawar Electric Supply Company", "nameUr": "پشاور الیکٹرک سپلائی کمپنی", "area": "Khyber Pakhtunkhwa", "province": "KP", "electricityDutyDefault": true },
+    { "code": "HAZECO", "name": "Hazara Electric Supply Company", "nameUr": "ہزارہ الیکٹرک سپلائی کمپنی", "area": "Hazara division", "province": "KP", "electricityDutyDefault": true },
+    { "code": "TESCO", "name": "Tribal Areas Electricity Supply Company", "nameUr": "ٹرائبل ایریاز الیکٹرسٹی سپلائی کمپنی", "area": "Merged tribal districts", "province": "KP", "electricityDutyDefault": true },
+    { "code": "HESCO", "name": "Hyderabad Electric Supply Company", "nameUr": "حیدرآباد الیکٹرک سپلائی کمپنی", "area": "Hyderabad and lower Sindh", "province": "Sindh", "electricityDutyDefault": true },
+    { "code": "SEPCO", "name": "Sukkur Electric Power Company", "nameUr": "سکھر الیکٹرک پاور کمپنی", "area": "Sukkur, Larkana and upper Sindh", "province": "Sindh", "electricityDutyDefault": true },
+    { "code": "QESCO", "name": "Quetta Electric Supply Company", "nameUr": "کوئٹہ الیکٹرک سپلائی کمپنی", "area": "Balochistan", "province": "Balochistan", "electricityDutyDefault": true },
+    { "code": "KE", "name": "K-Electric", "nameUr": "کے الیکٹرک", "area": "Karachi and nearby", "province": "Sindh", "electricityDutyDefault": true }
+  ],
+
+  "residential": {
+    "source": "sro279", "effective": "2026-02-12",
+    "lifeline": {
+      "maxUnits": 100, "maxLoadKw": 1.0, "slabBenefit": "none",
+      "slabs": [ { "upTo": 50, "rate": 3.95, "fixedPerKw": 0 }, { "upTo": 100, "rate": 7.74, "fixedPerKw": 0 } ]
+    },
+    "protected": {
+      "maxUnits": 200, "historyMonths": 6, "slabBenefit": "previousOne",
+      "slabs": [ { "upTo": 100, "rate": 10.54, "fixedPerKw": 200 }, { "upTo": 200, "rate": 13.01, "fixedPerKw": 300 } ]
+    },
+    "unprotected": {
+      "slabBenefit": "none",
+      "slabs": [
+        { "upTo": 100, "rate": 22.44, "fixedPerKw": 275 },
+        { "upTo": 200, "rate": 28.91, "fixedPerKw": 300 },
+        { "upTo": 300, "rate": 33.10, "fixedPerKw": 350 },
+        { "upTo": 400, "rate": 36.46, "fixedPerKw": 400 },
+        { "upTo": 500, "rate": 38.95, "fixedPerKw": 500 },
+        { "upTo": 600, "rate": 40.22, "fixedPerKw": 675 },
+        { "upTo": 700, "rate": 41.85, "fixedPerKw": 675 },
+        { "upTo": null, "rate": 47.20, "fixedPerKw": 675 }
+      ]
+    },
+    "timeOfUse": { "minLoadKw": 5.0, "peakRate": 46.85, "offPeakRate": 34.53, "fixedPerKw": 675, "fixedLoadShare": 0.5 },
+    "minimumCharge": { "singlePhase": 75, "threePhase": 150, "note": "Only where no fixed charge applies (lifeline)." }
+  },
+
+  "commercial": {
+    "source": "sro279", "effective": "2026-02-12",
+    "small": { "maxLoadKw": 5.0, "rate": 37.44, "fixedPerConnection": 1000 },
+    "large": { "rate": 39.76, "fixedPerKw": 1250, "fixedLoadShare": 0.25 },
+    "timeOfUse": { "minLoadKw": 5.0, "peakRate": 43.82, "offPeakRate": 35.15, "fixedPerKw": 1250, "fixedLoadShare": 0.25 }
+  },
+
+  "industrial": {
+    "source": "iesco-guide", "effective": "2026-02-12",
+    "note": "Fixed charges per kW are taken on 25% of sanctioned load, as for other kW-billed tariffs; the guide does not state it for section B.",
+    "b1": { "maxLoadKw": 25.0, "rate": 26.23, "fixedPerConnection": 1000 },
+    "b1Tou": { "peakRate": 35.74, "offPeakRate": 25.48, "fixedPerConnection": 1000 },
+    "b2": { "maxLoadKw": 500.0, "rate": 26.16, "fixedPerKw": 1250, "fixedLoadShare": 0.25 },
+    "b2Tou": { "peakRate": 35.68, "offPeakRate": 22.83, "fixedPerKw": 1250, "fixedLoadShare": 0.25 },
+    "b3Tou": { "peakRate": 35.68, "offPeakRate": 23.67, "fixedPerKw": 1250, "fixedLoadShare": 0.25 },
+    "b4Tou": { "peakRate": 35.68, "offPeakRate": 23.38, "fixedPerKw": 1250, "fixedLoadShare": 0.25 }
+  },
+
+  "lateSurcharge": { "source": "lps-2024", "graceDays": 3, "withinGrace": 0.05, "afterGrace": 0.10, "base": "current bill" },
+
+  "surcharges": {
+    "fcSurcharge": {
+      "source": "fcs-2023", "effective": "2023-07-01",
+      "unprotected": 3.23, "protected": 1.43, "lifeline": 0, "commercial": 3.23,
+      "note": "Secondary sources disagree on the protected rate (Rs 1.43 or Rs 0.43). Rs 1.43 follows NEPRA's 2023 decision as reported."
+    }
+  },
+
+  "adjustments": {
+    "fpa": { "source": "fca-sep-2026", "perUnit": 2.3673, "referenceMonth": "2026-09", "billingMonths": ["2026-11"], "notFor": ["lifeline"], "negativeNotFor": ["lifeline", "protected"] },
+    "qta": { "source": "qta-q2-2026", "perUnit": 0.5194, "quarter": "Q2 CY2026 (Apr–Jun)", "billingMonths": ["2026-09", "2026-10", "2026-11"], "notFor": ["lifeline"] },
+    "pending": [
+      { "source": "pending-dec-2026", "what": "fpa", "requestedPerUnit": 2.88, "billingMonths": ["2026-12"] },
+      { "source": "pending-dec-2026", "what": "qta", "requestedPerUnit": 1.34, "billingMonths": ["2026-12", "2027-01", "2027-02"] }
+    ]
+  },
+
+  "taxes": {
+    "gst": { "source": "sales-tax-act", "rate": 0.18, "rounding": "wholeRupee" },
+    "electricityDuty": { "source": "ed-punjab-2026", "rate": 0.015, "base": "energy+qta, and separately on fpa", "note": "Provincial duty. Punjab domestic consumers exempt from June 2026; other provinces may still charge 1.5%. Each meter has a switch." },
+    "incomeTaxDomestic": { "source": "itax-235", "rate": 0.075, "threshold": 25000, "appliesTo": "nonFiler" },
+    "incomeTaxCommercial": {
+      "source": "itax-235", "nonFilerMultiplier": 2.0,
+      "bands": [ { "upTo": 500, "rate": 0, "fixed": 0, "over": 0 }, { "upTo": 20000, "rate": 0.10, "fixed": 0, "over": 0 }, { "upTo": null, "rate": 0.12, "fixed": 1950, "over": 20000 } ]
+    },
+    "furtherTax": { "source": "further-tax", "rate": 0.04, "appliesTo": "commercialNotRegistered" },
+    "extraTax": {
+      "source": "sro1222", "appliesTo": "commercialNotRegistered",
+      "bands": [ { "upTo": 10000, "rate": 0.05 }, { "upTo": 20000, "rate": 0.07 }, { "upTo": 30000, "rate": 0.10 }, { "upTo": 40000, "rate": 0.12 }, { "upTo": 50000, "rate": 0.15 }, { "upTo": null, "rate": 0.17 } ]
+    },
+    "ptvFee": { "source": "ptv-fee-2025", "domestic": 0, "commercial": 0 }
+  },
+
+  "upcoming": [ "gas-uniform-proposal", "protected-250", "protected-proposal-2026", "bisp-2027", "subsidy-qr-2026", "pending-dec-2026" ]
+}

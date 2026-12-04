@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Small in-app brand mark: the Smart Meter Pak gauge. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M4.64,17.25 A8.5,8.5 0 1,1 19.36,17.25"
+        android:strokeColor="#FFB7C3C0"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M4.64,17.25 A8.5,8.5 0 0,1 16.25,5.64"
+        android:strokeColor="#FF0E6B5E"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M12.78,13.45 L15.25,7.37 L11.22,12.55 Z"
+        android:fillColor="#FF2F3E4C"
+        android:strokeColor="#FF2F3E4C"
+        android:strokeWidth="0.6"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M12,11.2a1.8,1.8 0 1,1 0,3.6a1.8,1.8 0 1,1 0,-3.6"
+        android:fillColor="#FF2F3E4C" />
+    <path
+        android:pathData="M12.6,15.6 L10.5,18.6 L12,18.6 L11.5,20.8 L13.9,17.6 L12.4,17.6 L13.2,15.6 Z"
+        android:fillColor="#FF2A8C7E" />
+</vector>

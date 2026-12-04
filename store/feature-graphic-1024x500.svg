@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E6B5E"/><stop offset="1" stop-color="#2F3E4C"/></linearGradient>
+  </defs>
+  <rect width="1024" height="500" fill="url(#g)"/>
+  <circle cx="900" cy="80" r="150" fill="#7FDCCF" opacity="0.08"/>
+  <circle cx="980" cy="470" r="120" fill="#7FDCCF" opacity="0.07"/>
+  <g transform="translate(170,250) scale(4.6) translate(-54,-56)"><path d="M34.95,67 A22,22 0 1,1 73.05,67" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M34.95,67 A22,22 0 0,1 65,36.95" stroke="#7FDCCF" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M55.91,57.1 L62.5,41.3 L52.09,54.9 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/><circle cx="54" cy="56" r="4.5" fill="#FFFFFF"/><circle cx="54" cy="56" r="2" fill="#0E6B5E"/><path d="M55.6,63.2 L49.8,71 L53.6,71 L52.4,76.6 L58.6,68.4 L54.8,68.4 L56.8,63.2 Z" fill="#7FDCCF" stroke="#7FDCCF" stroke-width="0.8" stroke-linejoin="round"/></g>
+  <text x="340" y="190" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="74" font-weight="bold" fill="#FFFFFF">Smart Meter Pak</text>
+  <text x="343" y="240" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="32" font-weight="600" fill="#7FDCCF">Your Electricity. Your Control.</text>
+  <rect x="343" y="276" rx="22" ry="22" width="600" height="44" fill="#FFFFFF" opacity="0.14"/>
+  <text x="365" y="306" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="22" fill="#FFFFFF">Bijli &amp; gas bills: check online → save → estimate</text>
+  <text x="343" y="374" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="20" fill="#CDEFE9">All electricity companies + SNGPL &amp; SSGC · Slab warnings · English &amp; Urdu</text>
+  <text x="343" y="428" font-family="Inter, DejaVu Sans, Arial, sans-serif" font-size="16" fill="#CDEFE9" opacity="0.85">by KodaWick · Not affiliated with any electricity company</text>
+</svg>

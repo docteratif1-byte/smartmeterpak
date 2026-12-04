@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Smart Meter Pak mark: a meter gauge with its needle in the safe zone and a small bolt, in KodaWick colours. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Gauge track (240 degrees). -->
+    <path
+        android:pathData="M34.95,67 A22,22 0 1,1 73.05,67"
+        android:strokeColor="#4DFFFFFF"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- Used part of the gauge. -->
+    <path
+        android:pathData="M34.95,67 A22,22 0 0,1 65,36.95"
+        android:strokeColor="#7FDCCF"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- Needle. -->
+    <path
+        android:pathData="M55.91,57.1 L62.5,41.3 L52.09,54.9 Z"
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.2"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M54,51.5a4.5,4.5 0 1,1 0,9a4.5,4.5 0 1,1 0,-9"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M54,54a2,2 0 1,1 0,4a2,2 0 1,1 0,-4"
+        android:fillColor="#0E6B5E" />
+    <!-- Bolt. -->
+    <path
+        android:pathData="M55.6,63.2 L49.8,71 L53.6,71 L52.4,76.6 L58.6,68.4 L54.8,68.4 L56.8,63.2 Z"
+        android:fillColor="#7FDCCF"
+        android:strokeColor="#7FDCCF"
+        android:strokeWidth="0.8"
+        android:strokeLineJoin="round" />
+</vector>

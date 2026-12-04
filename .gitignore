@@ -1,0 +1,17 @@
+.gradle/
+build/
+*/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+captures/
+.kotlin/
+*.jks
+*.keystore
+!app/debug.keystore
+signing/
+
+# Signing keys never go in this public repo
+*.jks
+*.keystore
