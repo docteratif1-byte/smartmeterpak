@@ -65,6 +65,9 @@ class SecurityTest {
         assertFalse(FetchArgs.isOfficialPage(Uri.parse("https://pitc.com.pk.example.com/")))
         assertFalse(FetchArgs.isOfficialPage(Uri.parse("file:///data/data/com.kodawick.smartmeterpak/databases/smartmeter.db")))
         assertFalse(FetchArgs.isOfficialPage(Uri.parse("javascript:alert(1)")))
+        assertTrue(FetchArgs.mayLoad(Uri.parse("about:blank")))
+        assertFalse(FetchArgs.mayLoad(Uri.parse("about:srcdoc")))
+        assertFalse(FetchArgs.mayLoad(Uri.parse("data:text/html,<b>x</b>")))
         assertFalse(FetchArgs.isOfficialPage(Uri.parse("content://com.kodawick.smartmeterpak.files/shared/x.png")))
     }
 

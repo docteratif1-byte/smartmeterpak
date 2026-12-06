@@ -548,4 +548,6 @@
     <string name="sngpl_type_captcha">Your number is filled in. Type the letters from the picture on the page, then tap Submit.</string>
     <string name="sngpl_captcha_wrong">The letters did not match. Type the new letters from the picture, then tap Submit.</string>
     <string name="sngpl_open_form">Open the bill form on SNGPL\'s page. Your consumer number is copied: paste it, type the letters from the picture and tap Submit.</string>
+    <string name="gas_charges_title">Gas charges</string>
+    <string name="status_quick_title">What does your last bill say?</string>
 </resources>

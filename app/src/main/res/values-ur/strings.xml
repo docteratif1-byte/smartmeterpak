@@ -534,4 +534,6 @@
     <string name="sngpl_type_captcha">آپ کا نمبر لکھ دیا گیا ہے۔ صفحے پر تصویر والے حروف لکھیں، پھر Submit دبائیں۔</string>
     <string name="sngpl_captcha_wrong">حروف درست نہیں تھے۔ تصویر کے نئے حروف لکھیں، پھر Submit دبائیں۔</string>
     <string name="sngpl_open_form">SNGPL کے صفحے پر بل والا فارم کھولیں۔ آپ کا کنزیومر نمبر کاپی ہو گیا ہے: اسے پیسٹ کریں، تصویر والے حروف لکھیں اور Submit دبائیں۔</string>
+    <string name="gas_charges_title">گیس چارجز</string>
+    <string name="status_quick_title">آپ کا پچھلا بل کیا کہتا ہے؟</string>
 </resources>

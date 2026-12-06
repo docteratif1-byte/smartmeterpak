@@ -147,14 +147,14 @@ class Repository(private val db: AppDatabase, private val prefs: Prefs, private 
         val meterNow = db.meters().get(meterId)
         val isGas = meterNow?.utility == "GAS"
         // The bill's present reading starts the next month, if it is newer than the current start.
-        // (Gas bills print readings in a different unit from the meter dial, so they are not imported.)
-        val present = if (isGas) null else b.presentReading
+        // (Gas: the reader gives whole cubic metres from the dial, or nothing when it is not sure of the unit.)
+        val present = b.presentReading
         val readDay = b.readingDate?.toEpochDay()
         if (present != null && readDay != null) {
             val readings = db.readings().forMeter(meterId)
             val start = readings.filter { it.isBill }.maxWithOrNull(compareBy({ it.epochDay }, { it.id }))
             if (start == null || (readDay > start.epochDay && present >= start.value)) {
-                db.readings().insert(ReadingEntity(meterId = meterId, epochDay = readDay, value = present, isBill = true, note = "PITC"))
+                db.readings().insert(ReadingEntity(meterId = meterId, epochDay = readDay, value = present, isBill = true, note = if (isGas) meterNow?.company ?: "GAS" else "PITC"))
             }
         }
         val meter = db.meters().get(meterId)

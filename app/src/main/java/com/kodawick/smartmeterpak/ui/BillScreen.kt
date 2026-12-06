@@ -51,6 +51,11 @@ import com.kodawick.smartmeterpak.core.BillLine
 import com.kodawick.smartmeterpak.core.LineCode
 import com.kodawick.smartmeterpak.core.Tier
 import com.kodawick.smartmeterpak.domain.MeterState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.material3.FilterChip
+import androidx.compose.runtime.rememberCoroutineScope
+import com.kodawick.smartmeterpak.core.CategoryReason
+import kotlinx.coroutines.launch
 
 @Composable
 fun BillScreen(nav: NavController, states: List<MeterState>?, meterId: Long) {
@@ -109,12 +114,14 @@ fun BillScreen(nav: NavController, states: List<MeterState>?, meterId: Long) {
                         Pill(tierLabel(bill.tier))
                         slabText(bill)?.let { Pill(it) }
                     }
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        str(R.string.avg_per_unit, Fmt.amount(bill.averagePerUnit)),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    )
+                    if (bill.units > 0) {
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            str(R.string.avg_per_unit, Fmt.amount(bill.averagePerUnit)),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        )
+                    }
                 }
             }
 
@@ -125,6 +132,7 @@ fun BillScreen(nav: NavController, states: List<MeterState>?, meterId: Long) {
             if (bill.tier == Tier.PROTECTED || bill.tier == Tier.UNPROTECTED || bill.tier == Tier.LIFELINE || s.isGas) {
                 val decision = if (projected) f.category else f.categoryNow
                 Text(reasonText(decision.reason, decision.monthsUntilProtected), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (decision.reason == CategoryReason.ASSUMED) StatusQuickSet(s)
             }
             if (s.isGas) GasWinterNote(s)
 
@@ -241,7 +249,8 @@ fun DailyAverageCard(s: MeterState) {
 fun BreakdownCard(bill: BillEstimate) {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
         Column(Modifier.padding(16.dp)) {
-            SectionTitle(str(R.string.electricity_charges))
+            val gasBill = bill.tier == Tier.GAS_PROTECTED || bill.tier == Tier.GAS_NON_PROTECTED
+            SectionTitle(str(if (gasBill) R.string.gas_charges_title else R.string.electricity_charges))
             for (l in bill.energyLines + bill.chargeLines) LineRow(l)
             HorizontalDivider(Modifier.padding(vertical = 6.dp))
             TotalRow(str(R.string.subtotal), bill.electricityCharges)
@@ -290,5 +299,21 @@ private fun TotalRow(label: String, v: Double) {
     Row(Modifier.fillMaxWidth()) {
         Text(label, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
         Text(Fmt.amount(v), fontWeight = FontWeight.SemiBold)
+    }
+}
+
+/** "Status not known": one tap sets what the last bill says (Protected or Non-protected). */
+@Composable
+private fun StatusQuickSet(s: MeterState) {
+    val ctx = LocalContext.current
+    val app = ctx.applicationContext as SmartMeterApp
+    val scope = rememberCoroutineScope()
+    fun set(status: String) = scope.launch { app.repo.updateMeter(s.meter.copy(printedStatus = status), null) }
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(str(R.string.status_quick_title), style = MaterialTheme.typography.labelLarge)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(selected = false, onClick = { set("PROTECTED") }, label = { Text(str(if (s.isGas) R.string.gas_protected else R.string.printed_protected)) })
+            FilterChip(selected = false, onClick = { set("UNPROTECTED") }, label = { Text(str(if (s.isGas) R.string.gas_non_protected else R.string.printed_unprotected)) })
+        }
     }
 }

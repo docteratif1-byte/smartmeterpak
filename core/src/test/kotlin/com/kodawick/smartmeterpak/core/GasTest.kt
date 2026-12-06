@@ -151,6 +151,67 @@ class GasTest {
         assertTrue(b.isUsable)
     }
 
+    /** Atif's real SNGPL bill, Oct 2026 (name and address replaced). */
+    @Test
+    fun readsRealSngplBill() {
+        val cells = listOf(
+            "PLOT # 27 - 30, INDUSTRIAL AREA, SECTOR I-9, ISLAMABAD.", "051-9257738/9257710-19", "ایمرجنسی ہیلپ لائن", "1199",
+            "Name:", "نام", "TEST CONSUMER", "Address:", "پتہ", "HOUSE 1 STREET 2", "ISLAMABAD",
+            "Account ID", "92226914130", "Payable within Due Date (Rs)", "3,530", "Oct 2026", "Due Date",
+            "Payable After Due Date (Rs)", "3,710", "24-11-2026",
+            "Consumer's CNIC#:611********96-1", "Security: 4500/ 0", "Zone/Postal Code (Service Cycle)/ Book/Page No", "7336/ 332/ 33",
+            "Tariff: DOMP-G", "Issue Date: 10-11-2026",
+            "Meter Reading", "میٹر ریڈنگ", "Meter No:", "QM07477762", "Current", "Previous", "Difference",
+            "Dates:", "01-11-2026", "01-10-2026", "Reading:", "00307000", "00239000", "00068000",
+            "Pres./factor", "0.58/1.0395", "Temp./factor", "0/0", "Super Compressibility", "0.0000",
+            "Gas Consumed HM3", "0.707", "*MMBTU", "2.722", "GCV", "1085", "Wobbe Index:", "1360.9333", "* MMBTU=(HM3*GCV/281.7385)",
+            "Current Charges", "موجودہ چارجز", "Gas Charges", "گیس کی قیمت", "833.34", "Prov.Bill Adjustment", "بل میں عبوری تصحیح", "0",
+            "Meter Rent", "میٹر کا کرایہ", "41.33", "Fixed Charges", "فکسڈ چارجز", "620.00", "GST", "جنرل سیلز ٹیکس", "269.04",
+            "Rebate / Adjustment", "0.00", "Security Deposit", "0.00", "Current Bill", "موجودہ بل", "1,763.71",
+            "Arrears / Aging", "بقایاجات", "1606.17/1", "Late Payment Surcharge (Rs.)", "تاخیر سے ادائیگی پر سرچارج", "160.37",
+            "Total Amount Due", "واجب الادا رقم", "3,530",
+            "Payment History", "Month", "HM3", "Current Bill", "Amount Due", "Payment",
+            "Sep 2026", "0.624", "1,603.71", "1,610", "0", "Aug 2026", "0.592", "1,464.34", "1,460", "1,460",
+            "Feb 2026", "0.686", "1,628.79", "1,630", "1,630", "Jan 2026", "0.811", "1,888.79", "3,950", "3,950",
+            "Dec 2025", "0.800", "1,872.84", "1,870", "0", "Nov 2025", "0.489", "1,247.45", "1,250", "1,250",
+            "Tariff", "DOMP Gas Rates w.e.f. 01-07-2025", "** Protected Category to pay fixed charges Rs.600/-",
+            "Account ID", "92226914130", "Billing Month", "Oct 2026", "Name", "TEST CONSUMER",
+        )
+        val text = cells.joinToString("\n")
+        assertTrue(GasBill.looksLikeBill(text))
+        val b = GasBill.parse(cells, text)
+        assertEquals("92226914130", b.referenceNo)
+        assertEquals("TEST CONSUMER", b.consumerName)
+        assertEquals(YearMonth.of(2026, 10), b.billMonth)
+        assertEquals(LocalDate.of(2026, 11, 24), b.dueDate)
+        assertEquals(LocalDate.of(2026, 11, 1), b.readingDate)
+        assertEquals(307L, b.presentReading)
+        assertEquals(239L, b.previousReading)
+        assertEquals(71, b.units)
+        assertEquals(1085.0, b.gcv!!, 1e-9)
+        assertEquals(3530.0, b.payableWithinDueDate!!, 1e-9)
+        assertEquals(3710.0, b.payableAfterDueDate!!, 1e-9)
+        assertEquals(1763.71, b.currentBill!!, 1e-9)
+        assertEquals(833.34, b.electricityCharges!!, 1e-9)
+        assertEquals(269.04, b.taxes!!, 1e-9)
+        assertEquals("PROTECTED", b.tariff)
+        assertEquals(6, b.history.size)
+        assertEquals(HistoryMonth(YearMonth.of(2026, 1), 81, 1888.79, 3950.0), b.history.first { it.month == YearMonth.of(2026, 1) })
+        assertEquals(listOf(49, 80, 81, 69), listOf(11, 12, 1, 2).map { mo ->
+            b.history.first { it.month.monthValue == mo }.units
+        })
+        // Last winter's average (49 + 80 + 81 + 69) / 4 = 70 m³ is under 90: protected next year.
+        val g = tariff.gas!!
+        assertEquals(true, GasRules.isProtected(g, b.history.associate { it.month to it.units }, YearMonth.of(2026, 12)))
+    }
+
+    @Test
+    fun fixedChargeTellsNonProtected() {
+        val cells = listOf("Account ID", "12345678901", "Billing Month", "Oct 2026", "Payable within Due Date", "4,100", "Due Date", "24-11-2026",
+            "Fixed Charges", "1,550.00", "Tariff", "** Protected Category to pay fixed charges Rs.600/-")
+        assertEquals("NON-PROTECTED", GasBill.parse(cells, cells.joinToString("\n")).tariff)
+    }
+
     @Test
     fun readsSsgcPage() {
         val cells = listOf(

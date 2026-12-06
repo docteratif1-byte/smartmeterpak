@@ -164,12 +164,43 @@ object GasBill {
 
     private fun num(s: String): Double? = if (Regex("\\d").containsMatchIn(s) && !Regex("[A-Za-z]{4,}").containsMatchIn(s.replace("Rs", ""))) PitcBill.number(s) else null
 
+    /** Up to [count] values after the label, skipping cells that do not parse (Urdu labels and the like). */
+    private fun <T> valuesAfter(cells: List<String>, label: Regex, count: Int, parse: (String) -> T?): List<T> {
+        val i = cells.indexOfFirst { label.matches(it.trim()) }
+        if (i < 0) return emptyList()
+        val out = mutableListOf<T>()
+        for (j in i + 1..minOf(i + 8, cells.lastIndex)) {
+            parse(cells[j])?.let { out += it }
+            if (out.size == count) break
+        }
+        return out
+    }
+
+    /**
+     * The payment history box: rows of month, HM3, current bill, amount due, payment
+     * ("Sep 2026", "0.624", "1,603.71", "1,610", "0"). HM3 is hundreds of cubic metres.
+     */
+    private fun historyRows(c: List<String>, billMonth: YearMonth?): List<HistoryMonth> {
+        val out = LinkedHashMap<YearMonth, HistoryMonth>()
+        for (i in c.indices) {
+            val m = c[i].takeIf { Regex("^[A-Za-z]{3,9}[\\s-]+\\d{2,4}$").matches(it) }?.let { PitcBill.month(it) } ?: continue
+            if (m == billMonth || i + 1 > c.lastIndex) continue
+            val hm3 = c[i + 1].takeIf { Regex("^\\d{1,2}\\.\\d{1,4}$").matches(it) }?.toDoubleOrNull() ?: continue
+            if (hm3 > 20) continue
+            val bill = c.getOrNull(i + 2)?.let(::num)
+            val payment = c.getOrNull(i + 4)?.let(::num)
+            out.putIfAbsent(m, HistoryMonth(m, (hm3 * 100).roundToInt(), bill, payment))
+        }
+        return out.values.toList()
+    }
+
     fun parse(cells: List<String>, text: String): FetchedBill {
         val c = cells.map { it.replace(Regex("\\s+"), " ").trim() }.filter { it.isNotEmpty() }
         val account = valueAfter(c, Regex("account\\s*id|consumer\\s*(no|number|#|id)|customer\\s*(no|number|id)", R)) { s ->
             PitcBill.digits(s)?.takeIf { it.length in 8..13 && s.count { ch -> ch.isLetter() } <= 2 }
         } as String?
-        val name = valueAfter(c, Regex("^name\\s*:?$", R)) { s -> s.takeIf { it.count { ch -> ch.isLetter() } >= 3 && it.count { ch -> ch.isDigit() } < 3 } } as String?
+        // Latin letters only: SNGPL prints the Urdu label (نام) between "Name:" and the name.
+        val name = valueAfter(c, Regex("^name\\s*:?$", R)) { s -> s.takeIf { it.count { ch -> ch in 'A'..'Z' || ch in 'a'..'z' } >= 3 && it.count { ch -> ch.isDigit() } < 3 } } as String?
         val month = valueAfter(c, Regex("billing\\s*month|bill\\s*month", R)) { s -> PitcBill.month(s) ?: PitcBill.month(s.replace(",", " ")) } as YearMonth?
         val due = valueAfter(c, Regex("^due\\s*date", R)) { PitcBill.date(it) } as java.time.LocalDate?
         val issue = valueAfter(c, Regex("issue\\s*date", R)) { PitcBill.date(it) } as java.time.LocalDate?
@@ -184,18 +215,37 @@ object GasBill {
         val mmbtu = valueAfter(c, Regex("mmbtu", R)) { s -> num(s)?.takeIf { it in 0.0..500.0 } } as Double?
         val volume = valueAfter(c, Regex("^(gas\\s*consumed|consumption|units?\\s*consumed|volume|hm\\s*3|hm³)", R), ::num) as Double?
         val m3 = volume?.let { if (it <= 20.0) (it * 100).roundToInt() else it.roundToInt() }
+        val currentBill = valueAfter(c, Regex("^current\\s*bill", R), ::num) as Double?
+        // The fixed charge tells the category best: Rs 600 a month protected, Rs 1,500 or 3,000 non-protected
+        // (both pro-rated by billing days, so 560-660 or 1,400 and up). The tariff box text is the same for everyone.
+        val fixed = valueAfter(c, Regex("^fixed\\s*charges?", R), ::num) as Double?
         val low = text.lowercase()
         val status = when {
+            fixed != null && fixed > 0 && fixed < 1100 -> "PROTECTED"
+            fixed != null && fixed >= 1300 -> "NON-PROTECTED"
             Regex("non[\\s-]*protected").containsMatchIn(low) -> "NON-PROTECTED"
             low.contains("protected") -> "PROTECTED"
             else -> null
         }
+        // Meter readings: SNGPL prints them in litres (00307000 = 307 m³ on the dial). Only whole cubic metres
+        // are taken, so they line up with what the user reads off the meter.
+        val dates = valuesAfter(c, Regex("^dates?\\s*:?$", R), 2) { PitcBill.date(it) }
+        val reads = valuesAfter(c, Regex("^readings?\\s*:?$", R), 2) { s -> s.trim().takeIf { Regex("^\\d{5,10}$").matches(it) } }
+        val (present, previous) = if (reads.size == 2 && reads.all { it.endsWith("000") }) {
+            reads[0].toLong() / 1000 to reads[1].toLong() / 1000
+        } else null to null
+        val readingDay = reading ?: dates.firstOrNull()
+        val history = historyRows(c, month)
         return FetchedBill(
             referenceNo = account,
             consumerName = name,
             tariff = status,
             billMonth = month,
-            readingDate = reading,
+            readingDate = readingDay,
+            presentReading = present,
+            previousReading = previous,
+            currentBill = currentBill,
+            history = history,
             issueDate = issue,
             dueDate = due,
             units = m3,

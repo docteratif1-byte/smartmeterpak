@@ -120,6 +120,9 @@ object FetchArgs {
     /** A JavaScript string literal, safely quoted. */
     fun js(v: String): String = JSONObject.quote(v)
 
+    /** Official pages, plus the blank window an official page writes its bill into. */
+    fun mayLoad(u: Uri): Boolean = isOfficialPage(u) || u.toString() == "about:blank"
+
     fun isOfficialPage(u: Uri): Boolean {
         if (u.scheme != "https") return false
         val h = (u.host ?: return false).lowercase()
@@ -488,7 +491,8 @@ private fun BillFetchContent(nav: NavController, states: List<MeterState>?, comp
             settings.allowContentAccess = false
             settings.setGeolocationEnabled(false)
             settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
-            settings.javaScriptCanOpenWindowsAutomatically = false
+            // Pop-ups (SNGPL opens the bill in a blank window) load in this same view, still limited to the official pages.
+            settings.javaScriptCanOpenWindowsAutomatically = true
             settings.setSupportMultipleWindows(false)
         }
     }
@@ -548,12 +552,25 @@ private fun BillFetchContent(nav: NavController, states: List<MeterState>?, comp
         }
     }
 
+    // While the user types the captcha (or a page writes the bill in place), look for the bill every 1.5 s:
+    // some pages show it without a new page load.
+    LaunchedEffect(phase) {
+        while (isGasCo && phase == FetchPhase.WAIT_USER) {
+            delay(1_500)
+            readGasBill(web) { b, text ->
+                if (phase == FetchPhase.WAIT_USER && b != null && b.isUsable && GasBill.looksLikeBill(text)) {
+                    bill = b; phase = FetchPhase.DONE; showReview = true
+                }
+            }
+        }
+    }
+
     LaunchedEffect(attempt) {
         web.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 if (!request.isForMainFrame) return false
                 val u = request.url
-                if (FetchArgs.isOfficialPage(u)) return false
+                if (FetchArgs.mayLoad(u)) return false
                 // Anything else never loads inside the app. Web links the user taps open in the browser.
                 if (request.hasGesture() && (u.scheme == "https" || u.scheme == "http")) openExternal(ctx, u.toString())
                 return true
@@ -605,6 +622,9 @@ private fun BillFetchContent(nav: NavController, states: List<MeterState>?, comp
                             if (Build.VERSION.SDK_INT >= 29) {
                                 AssistChip(onClick = { saveImage(ctx, web, company) }, label = { Text(stringResource(R.string.save_image)) }, leadingIcon = { Icon(Icons.Filled.Image, null) })
                             }
+                        }
+                        if (phase == FetchPhase.WAIT_USER) {
+                            AssistChip(onClick = { nav.navigate(Routes.billNew(meterId)) }, label = { Text(stringResource(R.string.enter_bill_manually)) })
                         }
                         if (phase == FetchPhase.ERROR || phase == FetchPhase.NOT_FOUND) {
                             AssistChip(onClick = { attempt++ }, label = { Text(stringResource(R.string.try_again)) }, leadingIcon = { Icon(Icons.Filled.Refresh, null) })
