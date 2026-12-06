@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kodawick.smartmeterpak.MeterStateTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T08:51:18.799Z" hostname="runnervm5g69j" time="0.073">
+  <properties/>
+  <testcase name="cycleFromLastBillReading" classname="com.kodawick.smartmeterpak.MeterStateTest" time="0.043"/>
+  <testcase name="noDailyAverageOnBillDay" classname="com.kodawick.smartmeterpak.MeterStateTest" time="0.006"/>
+  <testcase name="gasMeterUsesWinterAverage" classname="com.kodawick.smartmeterpak.MeterStateTest" time="0.017"/>
+  <testcase name="noReadingsNoForecast" classname="com.kodawick.smartmeterpak.MeterStateTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

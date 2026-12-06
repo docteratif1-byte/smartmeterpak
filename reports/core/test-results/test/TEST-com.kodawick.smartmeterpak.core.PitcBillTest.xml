@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kodawick.smartmeterpak.core.PitcBillTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T08:50:42.002Z" hostname="runnervm5g69j" time="0.016">
+  <properties/>
+  <testcase name="searchFormIsNotABill" classname="com.kodawick.smartmeterpak.core.PitcBillTest" time="0.006"/>
+  <testcase name="companyPages" classname="com.kodawick.smartmeterpak.core.PitcBillTest" time="0.0"/>
+  <testcase name="structuredPage" classname="com.kodawick.smartmeterpak.core.PitcBillTest" time="0.005"/>
+  <testcase name="textOnlyPage" classname="com.kodawick.smartmeterpak.core.PitcBillTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

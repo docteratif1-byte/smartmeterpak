@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kodawick.smartmeterpak.core.ForecastTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T08:50:41.742Z" hostname="runnervm5g69j" time="0.051">
+  <properties/>
+  <testcase name="protectedHomeWarnedBeforeCrossing200" classname="com.kodawick.smartmeterpak.core.ForecastTest" time="0.011"/>
+  <testcase name="straightLineProjection" classname="com.kodawick.smartmeterpak.core.ForecastTest" time="0.001"/>
+  <testcase name="lifelineJumpAt51" classname="com.kodawick.smartmeterpak.core.ForecastTest" time="0.002"/>
+  <testcase name="unprotectedSlabJump" classname="com.kodawick.smartmeterpak.core.ForecastTest" time="0.007"/>
+  <testcase name="timeOfUseHasNoSlabJumps" classname="com.kodawick.smartmeterpak.core.ForecastTest" time="0.029"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

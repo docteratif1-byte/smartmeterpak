@@ -1,0 +1,6 @@
+package: com.kodawick.smartmeterpak
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+permission: com.kodawick.smartmeterpak.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='com.kodawick.smartmeterpak.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'

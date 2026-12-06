@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.kodawick.smartmeterpak.core.BillCalculatorTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-06T08:50:41.584Z" hostname="runnervm5g69j" time="0.11">
+  <properties/>
+  <testcase name="timeOfUseHome" classname="com.kodawick.smartmeterpak.core.BillCalculatorTest" time="0.048"/>
+  <testcase name="noElectricityDutyWhenSwitchedOff" classname="com.kodawick.smartmeterpak.core.BillCalculatorTest" time="0.007"/>
+  <testcase name="unprotectedWholeBillAtLandingSlab" classname="com.kodawick.smartmeterpak.core.BillCalculatorTest" time="0.004"/>
+  <testcase name="smallShopUnregisteredNonFiler" classname="com.kodawick.smartmeterpak.core.BillCalculatorTest" time="0.007"/>
+  <testcase name="registeredShopPaysNoFurtherOrExtraTax" classname="com.kodawick.smartmeterpak.core.BillCalculatorTest" time="0.005"/>
+  <testcase name="lifelineHasNoFixedOrSurcharges" classname="com.kodawick.smartmeterpak.core.BillCalculatorTest" time="0.006"/>
+  <testcase name="protectedFirstSlabOnly" classname="com.kodawick.smartmeterpak.core.BillCalculatorTest" time="0.002"/>
+  <testcase name="negativeFuelAdjustmentNotGivenToProtected" classname="com.kodawick.smartmeterpak.core.BillCalculatorTest" time="0.006"/>
+  <testcase name="protectedGetsOnePreviousSlab" classname="com.kodawick.smartmeterpak.core.BillCalculatorTest" time="0.005"/>
+  <testcase name="fuelAdjustmentUsesReferenceMonthUnits" classname="com.kodawick.smartmeterpak.core.BillCalculatorTest" time="0.001"/>
+  <testcase name="domesticIncomeTaxOnlyForNonFilersFrom25000" classname="com.kodawick.smartmeterpak.core.BillCalculatorTest" time="0.001"/>
+  <testcase name="realLescoBillApril2026" classname="com.kodawick.smartmeterpak.core.BillCalculatorTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
