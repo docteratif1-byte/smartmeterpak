@@ -1,0 +1,441 @@
+--------- beginning of main
+12-06 09:00:01.442 I/SafetyLabelChangedBroadcastReceiver( 7624): received broadcast packageName: com.kodawick.smartmeterpak.test, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-06 09:00:01.442 I/InputReader(  517): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-06 09:00:01.468 D/ImsResolver( 1042): maybeAddedImsService, packageName: com.kodawick.smartmeterpak.test
+12-06 09:00:01.472 V/MediaPlayerList( 1018): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-06 09:00:01.472 V/MediaPlayerList( 1018): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-06 09:00:01.473 D/StylusManager(  829): Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-06 09:00:01.473 I/PermissionControllerServiceImpl( 7624): Updating user sensitive for uid 10194
+12-06 09:00:01.474 D/StylusManager(  829): Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-06 09:00:01.478 I/InputReader(  517): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-06 09:00:01.478 D/StylusManager(  829): Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-06 09:00:01.486 D/CarrierSvcBindHelper( 1042): onPackageModified: com.kodawick.smartmeterpak.test
+12-06 09:00:01.486 D/StylusManager(  829): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-06 09:00:01.487 D/CarrierSvcBindHelper( 1042): No carrier app for: 0
+12-06 09:00:01.487 D/StylusManager(  829): Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-06 09:00:01.487 D/StylusManager(  829): Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-06 09:00:01.489 D/StylusManager(  829): Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-06 09:00:01.490 D/StylusManager(  829): Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-06 09:00:01.502 W/IndexDataConverter( 5872): Skipping null deep link for raw indexable com.android.settings/Google
+12-06 09:00:01.503 D/ImsResolver( 1042): maybeAddedImsService, packageName: com.kodawick.smartmeterpak.test
+12-06 09:00:01.505 D/StylusManager(  829): Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-06 09:00:01.507 I/m.android.phone( 1042): Background young concurrent copying GC freed 55286(3383KB) AllocSpace objects, 0(0B) LOS objects, 43% free, 4036KB/7127KB, paused 12.839ms,8us total 52.944ms
+12-06 09:00:01.508 D/StylusManager(  829): Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+--------- beginning of system
+12-06 09:00:01.510 W/PackageManager(  517): Failed registering loading progress callback. Package is fully loaded.
+12-06 09:00:01.510 D/StylusManager(  829): Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-06 09:00:01.514 I/AiAiEcho( 1582): AppFetcherImplV2 updateApps package:[com.kodawick.smartmeterpak.test], userId:[0], reason:[package is added.].
+12-06 09:00:01.521 D/CompatibilityChangeReporter(  517): Compat change id reported: 161252188; UID 10194; state: DISABLED
+12-06 09:00:01.521 W/ActivityTaskManager(  517): callingPackage for (uid=2000, pid=7807) has no WPC
+12-06 09:00:01.521 D/CompatibilityChangeReporter(  517): Compat change id reported: 244637991; UID 2000; state: ENABLED
+12-06 09:00:01.522 D/CompatibilityChangeReporter(  517): Compat change id reported: 265464455; UID 10194; state: DISABLED
+12-06 09:00:01.522 D/CompatibilityChangeReporter(  517): Compat change id reported: 265452344; UID 10194; state: DISABLED
+12-06 09:00:01.522 D/CompatibilityChangeReporter(  517): Compat change id reported: 266124927; UID 10194; state: DISABLED
+12-06 09:00:01.522 D/CompatibilityChangeReporter(  517): Compat change id reported: 265451093; UID 10194; state: DISABLED
+12-06 09:00:01.522 D/CompatibilityChangeReporter(  517): Compat change id reported: 265456536; UID 10194; state: DISABLED
+12-06 09:00:01.522 D/CompatibilityChangeReporter(  517): Compat change id reported: 255940284; UID 10194; state: DISABLED
+12-06 09:00:01.523 D/CompatibilityChangeReporter(  517): Compat change id reported: 236283604; UID 10194; state: DISABLED
+12-06 09:00:01.524 D/CompatibilityChangeReporter(  517): Compat change id reported: 263959004; UID 10194; state: DISABLED
+12-06 09:00:01.524 D/CompatibilityChangeReporter(  517): Compat change id reported: 264304459; UID 10194; state: DISABLED
+12-06 09:00:01.524 D/CompatibilityChangeReporter(  517): Compat change id reported: 264301586; UID 10194; state: DISABLED
+12-06 09:00:01.524 D/CompatibilityChangeReporter(  517): Compat change id reported: 254631730; UID 10194; state: DISABLED
+12-06 09:00:01.524 D/CompatibilityChangeReporter(  517): Compat change id reported: 273509367; UID 10194; state: DISABLED
+12-06 09:00:01.524 D/CompatibilityChangeReporter(  517): Compat change id reported: 263259275; UID 10194; state: DISABLED
+12-06 09:00:01.524 D/CompatibilityChangeReporter(  517): Compat change id reported: 174042980; UID 10194; state: DISABLED
+12-06 09:00:01.524 D/CompatibilityChangeReporter(  517): Compat change id reported: 174042936; UID 10194; state: DISABLED
+12-06 09:00:01.524 D/CompatibilityChangeReporter(  517): Compat change id reported: 181136395; UID 10194; state: DISABLED
+12-06 09:00:01.525 D/CompatibilityChangeReporter(  517): Compat change id reported: 194480991; UID 10194; state: ENABLED
+12-06 09:00:01.537 D/EGL_emulation( 1085): app_time_stats: avg=893.44ms min=23.92ms max=3326.45ms count=4
+12-06 09:00:01.544 D/CompatibilityChangeReporter(  517): Compat change id reported: 184838306; UID 10194; state: DISABLED
+12-06 09:00:01.544 D/CompatibilityChangeReporter(  517): Compat change id reported: 185004937; UID 10194; state: DISABLED
+12-06 09:00:01.546 D/CompatibilityChangeReporter(  517): Compat change id reported: 197654537; UID 10194; state: ENABLED
+12-06 09:00:01.553 D/CompatibilityChangeReporter(  517): Compat change id reported: 205907456; UID 10194; state: ENABLED
+12-06 09:00:01.571 I/ActivityTaskManager(  517): START u0 {flg=0x10000000 cmp=com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-06 09:00:01.576 D/CompatibilityChangeReporter(  517): Compat change id reported: 135634846; UID 10194; state: DISABLED
+12-06 09:00:01.577 D/CompatibilityChangeReporter(  517): Compat change id reported: 143937733; UID 10194; state: ENABLED
+12-06 09:00:01.586 V/WindowManagerShell(  829): Transition requested: android.os.BinderProxy@e42689d TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=112 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity } baseActivity=ComponentInfo{com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity} topActivity=ComponentInfo{com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity} origActivity=null realActivity=ComponentInfo{com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity} numActivities=1 lastActiveTime=377384 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@4949112} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{d6170e3 com.kodawick.smartmeterpak.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-06 09:00:01.599 D/StylusManager(  829): Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-06 09:00:01.599 D/StylusManager(  829): Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-06 09:00:01.600 D/StylusManager(  829): Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-06 09:00:01.605 D/SplashScreenView(  829): Build android.window.SplashScreenView{30383f V.E...... ......ID 0,0-0,0}
+12-06 09:00:01.605 D/SplashScreenView(  829): Icon: view: android.widget.ImageView{565550c V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@f570e55 size: 504
+12-06 09:00:01.605 D/SplashScreenView(  829): Branding: view: android.view.View{92d306a V.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: android.graphics.drawable.BitmapDrawable@8fa195b size w: 525 h: 210
+12-06 09:00:01.609 D/Zygote  (  335): Forked child process 7811
+12-06 09:00:01.610 I/ActivityManager(  517): Start proc 7811:com.kodawick.smartmeterpak.test/u0a194 for next-top-activity {com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity}
+12-06 09:00:01.618 W/Looper  (  829): Slow dispatch took 33ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@be5e936 m=0
+12-06 09:00:01.618 W/Looper  (  829): Slow delivery took 42ms wmshell.main h=android.os.Handler c=null m=16
+12-06 09:00:01.620 D/CompatibilityChangeReporter(  517): Compat change id reported: 161145287; UID 10172; state: ENABLED
+12-06 09:00:01.622 D/CoreBackPreview(  517): Window{36f1aca u0 Splash Screen com.kodawick.smartmeterpak.test}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ee2d104, mPriority=0, mIsAnimationCallback=false}
+12-06 09:00:01.629 I/BpBinder(  399): onLastStrongRef automatically unlinking death recipients: 
+12-06 09:00:01.666 I/AiAiEcho( 1582): EchoSearch: WidgetFetcherImpl is initialized with [28] widgets [reason=package added for userId: 0]
+12-06 09:00:01.677 E/RoleControllerServiceImpl( 7624): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-06 09:00:01.680 I/Role    ( 7624): com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-06 09:00:01.681 E/RoleControllerServiceImpl( 7624): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-06 09:00:01.681 W/Role    ( 7624): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-06 09:00:01.783 D/CompatibilityChangeReporter(  517): Compat change id reported: 265195908; UID 10194; state: ENABLED
+12-06 09:00:01.807 I/BugleDataModel( 4161): ActionExecutorImpl: Timestamp for ACTION_EXECUTE_QUEUED_GenericWorkerQueueAction elapsedRealTime: 377622 currentTimeMillis: 1796547601807
+12-06 09:00:01.809 I/BugleDataModel( 4161): ActionExecutorImpl: Timestamp for ACTION_BACKGROUND_QUEUED_GenericWorkerQueueAction elapsedRealTime: 377624 currentTimeMillis: 1796547601809
+12-06 09:00:01.815 I/BugleJobs( 4161): GenericWorkerQueueAction: Work found
+12-06 09:00:01.816 V/WindowManager(  517): Sent Transition #153 createdAt=12-06 09:00:01.526 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=112 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity } baseActivity=ComponentInfo{com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity} topActivity=ComponentInfo{com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity} origActivity=null realActivity=ComponentInfo{com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity} numActivities=1 lastActiveTime=377384 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1143393 Task{1e4b1c2 #112 type=standard A=10194:com.kodawick.smartmeterpak.test}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{402efd0 com.kodawick.smartmeterpak.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-06 09:00:01.816 V/WindowManager(  517):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-06 09:00:01.816 V/WindowManager(  517):     info={id=153 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{1143393 Task{1e4b1c2 #112 type=standard A=10194:com.kodawick.smartmeterpak.test}}} m=OPEN f=NONE leash=Surface(name=Task=112)/@0xff9a1b8 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0},{WCT{RemoteToken{fe2ec6a Task{1bf85aa #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xbf318c7 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0}]}
+12-06 09:00:01.833 V/WindowManagerShell(  829): onTransitionReady android.os.BinderProxy@e42689d: {id=153 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@22a881a} m=OPEN f=NONE leash=Surface(name=Task=112)/@0x3684c10 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@fb00f4b} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xef57309 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0}]}
+12-06 09:00:01.833 V/WindowManagerShell(  829): Playing animation for (#153)android.os.BinderProxy@e42689d@0
+12-06 09:00:01.833 V/WindowManagerShell(  829):  try handler com.android.wm.shell.transition.DefaultMixedHandler@1c27928
+12-06 09:00:01.834 V/WindowManagerShell(  829):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@da7f641
+12-06 09:00:01.834 V/WindowManagerShell(  829):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@4d1d7e6
+12-06 09:00:01.834 V/WindowManagerShell(  829):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@f053127
+12-06 09:00:01.834 V/ShellRecents(  829): RecentsTransitionHandler.startAnimation: no controller found
+12-06 09:00:01.834 V/WindowManagerShell(  829):  try handler com.android.wm.shell.pip.PipTransition@559ffd4
+12-06 09:00:01.834 V/WindowManagerShell(  829):  try handler com.android.wm.shell.splitscreen.StageCoordinator@53cb57d
+12-06 09:00:01.834 V/WindowManagerShell(  829):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@5d38c72
+12-06 09:00:01.834 V/WindowManagerShell(  829): Transition doesn't have explicit remote, search filters for match for {id=153 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@22a881a} m=OPEN f=NONE leash=Surface(name=Task=112)/@0x3684c10 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@fb00f4b} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xef57309 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0}]}
+12-06 09:00:01.834 V/WindowManagerShell(  829):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@8858e09, appThread = android.app.IApplicationThread$Stub$Proxy@61a680e, debugName = LauncherToDream }}
+12-06 09:00:01.834 V/WindowManagerShell(  829):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@dc6c22f, appThread = android.app.IApplicationThread$Stub$Proxy@c25303c, debugName = QuickstepLaunchHome }}
+12-06 09:00:01.834 V/WindowManagerShell(  829):  Delegate animation for #153 to null
+12-06 09:00:01.834 V/WindowManagerShell(  829):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@a451e1f
+12-06 09:00:01.834 V/WindowManagerShell(  829): start default transition animation, info = {id=153 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@22a881a} m=OPEN f=NONE leash=Surface(name=Task=112)/@0x3684c10 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@fb00f4b} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xef57309 sb=Rect(0, 0 - 1080, 1920) eb=Rect(0, 0 - 1080, 1920) d=0}]}
+12-06 09:00:01.834 V/WindowManagerShell(  829): loadAnimation: anim=android.view.animation.AnimationSet@fbb7a41 animAttr=0x13 type=OPEN isEntrance=false
+12-06 09:00:01.834 V/WindowManagerShell(  829): loadAnimation: anim=android.view.animation.AnimationSet@f04797d animAttr=0x12 type=OPEN isEntrance=true
+12-06 09:00:01.844 V/WindowManagerShell(  829):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@a451e1f
+12-06 09:00:01.845 W/Looper  (  829): Drained
+12-06 09:00:01.863 V/WindowManagerShell(  829): Transition animation finished (aborted=false), notifying core (#153)android.os.BinderProxy@e42689d@0
+12-06 09:00:01.865 V/WindowManager(  517): Finish Transition #153: created at 12-06 09:00:01.526 collect-started=0.051ms request-sent=44.285ms started=92.364ms ready=233.59ms sent=274.126ms finished=337.454ms
+12-06 09:00:01.865 V/WindowManagerShell(  829): Track 0 became idle
+12-06 09:00:01.865 V/WindowManagerShell(  829): All active transition animations finished
+12-06 09:00:01.875 I/BugleJobs( 4161): GenericWorkerQueueAction: Rescheduling immediately to continue processing since we didn't yet reach the end.
+12-06 09:00:01.887 I/rtmeterpak.test( 7811): Using CollectorTypeCC GC.
+12-06 09:00:01.888 W/rtmeterpak.test( 7811): Unexpected CPU variant for x86: x86_64.
+12-06 09:00:01.888 W/rtmeterpak.test( 7811): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-06 09:00:01.892 E/rtmeterpak.test( 7811): Not starting debugger since process cannot load the jdwp agent.
+12-06 09:00:01.918 D/ControlsListingControllerImpl(  829): ServiceConfig reloaded, count: 0
+12-06 09:00:01.921 D/ControlsListingControllerImpl(  829): ServiceConfig reloaded, count: 0
+12-06 09:00:01.935 I/GsaVoiceInteractionSrv( 1596): O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 (has extras) }
+12-06 09:00:01.940 D/CompatibilityChangeReporter( 7811): Compat change id reported: 171979766; UID 10194; state: ENABLED
+12-06 09:00:01.940 D/CompatibilityChangeReporter( 7811): Compat change id reported: 242716250; UID 10194; state: ENABLED
+12-06 09:00:01.942 D/CompatibilityChangeReporter(  517): Compat change id reported: 170503758; UID 10194; state: ENABLED
+12-06 09:00:01.943 D/nativeloader( 7811): Configuring clns-6 for other apk /data/app/~~1APP9DMPIPFblgAOcWAa-Q==/com.kodawick.smartmeterpak.test-COeW1anLJ4Eo5QFieO5ltQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~1APP9DMPIPFblgAOcWAa-Q==/com.kodawick.smartmeterpak.test-COeW1anLJ4Eo5QFieO5ltQ==/lib/x86_64:/data/app/~~1APP9DMPIPFblgAOcWAa-Q==/com.kodawick.smartmeterpak.test-COeW1anLJ4Eo5QFieO5ltQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.kodawick.smartmeterpak.test
+12-06 09:00:01.960 D/CompatibilityChangeReporter(  517): Compat change id reported: 161252188; UID 10194; state: DISABLED
+12-06 09:00:01.960 V/GraphicsEnvironment( 7811): Currently set values for:
+12-06 09:00:01.960 V/GraphicsEnvironment( 7811):   angle_gl_driver_selection_pkgs=[]
+12-06 09:00:01.960 V/GraphicsEnvironment( 7811):   angle_gl_driver_selection_values=[]
+12-06 09:00:01.963 V/GraphicsEnvironment( 7811): ANGLE GameManagerService for com.kodawick.smartmeterpak.test: false
+12-06 09:00:01.963 V/GraphicsEnvironment( 7811): com.kodawick.smartmeterpak.test is not listed in per-application setting
+12-06 09:00:01.963 V/GraphicsEnvironment( 7811): Neither updatable production driver nor prerelease driver is supported.
+12-06 09:00:01.964 I/Fitness ( 5247): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-06 09:00:01.977 W/ChimeraUtils( 5247): Module com.google.android.gms.nearby_en missing resource null(0)
+12-06 09:00:01.982 I/Fitness ( 5247): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-06 09:00:01.982 D/CompatibilityChangeReporter(  517): Compat change id reported: 161145287; UID 10132; state: DISABLED
+12-06 09:00:01.982 D/CompatibilityChangeReporter(  517): Compat change id reported: 161145287; UID 10132; state: ENABLED
+12-06 09:00:01.986 I/ProximityAuth( 5247): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.kodawick.smartmeterpak.test
+12-06 09:00:01.987 W/GCM     ( 5247): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-06 09:00:01.988 W/GCM     ( 5247): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-06 09:00:01.988 I/FontLog ( 5247): Package com.kodawick.smartmeterpak.test has no metadata [CONTEXT service_id=132 ]
+12-06 09:00:01.990 I/Fitness ( 5247): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-06 09:00:01.994 W/system_server(  517): Long monitor contention with owner android.bg (545) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=0 in android.os.Message android.os.MessageQueue.next() for 119ms
+12-06 09:00:01.994 W/WindowMagnificationMgr(  517): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-06 09:00:01.995 W/ChimeraUtils( 5247): Module com.google.android.gms.nearby_en missing resource null(0)
+12-06 09:00:02.007 W/system_server(  517): Long monitor contention with owner binder:517_1C (2724) at int com.android.server.job.JobSchedulerService.getUidProcState(int)(JobSchedulerService.java:2305) waiters=0 in void com.android.server.job.controllers.TimeController.checkExpiredDeadlinesAndResetAlarm() for 125ms
+12-06 09:00:02.008 W/Looper  (  517): Slow dispatch took 125ms main h=android.os.Handler c=android.app.AlarmManager$ListenerWrapper@d99eb23 m=0
+12-06 09:00:02.022 I/Auth    ( 5306): [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+12-06 09:00:02.025 I/Dck     ( 5306): doesDeviceHaveSupportedWirelessCapabilities: wccSysProp:0, wccMendel:3, deviceWccOverride:false [CONTEXT service_id=289 ]
+12-06 09:00:02.027 I/Dck     ( 5306): isDckModuleEligible: isAtLeastR:true, hasWccSupport:false, downloadAllowed:false [CONTEXT service_id=289 ]
+12-06 09:00:02.027 I/AiAiEcho( 1582): AppFetcherImpl onPackageChanged com.kodawick.smartmeterpak.test.
+12-06 09:00:02.027 I/AiAiEcho( 1582): AppIndexer Package:[com.kodawick.smartmeterpak.test] UserProfile:[0] Enabled:[true].
+12-06 09:00:02.028 I/AiAiEcho( 1582): AppFetcherImplV2 updateApps package:[com.kodawick.smartmeterpak.test], userId:[0], reason:[package is updated.].
+12-06 09:00:02.028 W/Dck     ( 5306): Dck module not eligible for asynchronous downloading [CONTEXT service_id=289 ]
+12-06 09:00:02.030 D/BoundBrokerSvc( 5306): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-06 09:00:02.030 D/BoundBrokerSvc( 5306): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-06 09:00:02.034 I/BlockstoreStorage( 5306): Clearing Blockstore Data for package com.kodawick.smartmeterpak.test [CONTEXT service_id=258 ]
+12-06 09:00:02.034 I/BlockstoreStorage( 5306): Keyless data not found or its IsLastInstallationData = false. [CONTEXT service_id=258 ]
+12-06 09:00:02.036 I/AiAiStatsd( 1582): Successfully logged feature enablement for HYBRID_HOTSEAT.
+12-06 09:00:02.047 I/AiAiStatsd( 1582): Successfully logged feature enablement for ECHO_ALL_APPS.
+12-06 09:00:02.060 D/PackageManager(  517): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 09:00:02.060 D/PackageManager(  517): Clear ephemeral installer activity
+12-06 09:00:02.061 D/BoundBrokerSvc( 5306): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-06 09:00:02.065 D/PackageManager(  517): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 09:00:02.065 D/PackageManager(  517): Clear ephemeral installer activity
+12-06 09:00:02.068 I/Fitness ( 5247): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-06 09:00:02.070 D/CompatibilityChangeReporter( 7811): Compat change id reported: 160794467; UID 10194; state: ENABLED
+12-06 09:00:02.082 I/BugleDataModel( 4161): ActionExecutorImpl: Timestamp for ACTION_EXECUTE_QUEUED_GenericWorkerQueueAction elapsedRealTime: 377897 currentTimeMillis: 1796547602082
+12-06 09:00:02.082 I/BugleDataModel( 4161): ActionExecutorImpl: Timestamp for ACTION_BACKGROUND_QUEUED_GenericWorkerQueueAction elapsedRealTime: 377897 currentTimeMillis: 1796547602082
+12-06 09:00:02.091 I/system_server(  517): Background concurrent copying GC freed 301253(14MB) AllocSpace objects, 21(408KB) LOS objects, 43% free, 30MB/54MB, paused 46us,49us total 695.147ms
+12-06 09:00:02.099 I/BugleDataModel( 4161): ActionExecutorImpl: Timestamp for ACTION_RESPONSE_QUEUED_GenericWorkerQueueAction elapsedRealTime: 377914 currentTimeMillis: 1796547602099
+12-06 09:00:02.100 I/ActivityManager(  517): Flag disabled. Ignoring finishAttachApplication from uid: 10194. pid: 7811
+12-06 09:00:02.103 I/BugleJobs( 4161): GenericWorkerQueueAction: Bailing early, no work found, no failed work found
+12-06 09:00:02.103 I/BugleDataModel( 4161): ActionExecutorImpl: Timestamp for ACTION_RESPONSE_QUEUED_GenericWorkerQueueAction elapsedRealTime: 377918 currentTimeMillis: 1796547602103
+12-06 09:00:02.104 D/libEGL  ( 7811): loaded /vendor/lib64/egl/libEGL_emulation.so
+12-06 09:00:02.105 D/libEGL  ( 7811): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-06 09:00:02.106 D/libEGL  ( 7811): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-06 09:00:02.123 W/ChimeraUtils( 5247): Module com.google.android.gms.nearby_en missing resource null(0)
+12-06 09:00:02.126 W/ChimeraUtils( 5247): Module com.google.android.gms.nearby_en missing resource null(0)
+12-06 09:00:02.152 I/Icing   ( 5306): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+12-06 09:00:02.158 E/native  ( 5306): E0000 00:00:1796547602.157996    5525 document-store.cc:1358] Failed to update per-doc-data with usage report
+12-06 09:00:02.158 I/Icing   ( 5306): Usage reports ok 0, Failed Usage reports 1, indexed 0, rejected 0
+12-06 09:00:02.163 I/Icing   ( 5306): Indexing com.google.android.gms-apps from com.google.android.gms
+12-06 09:00:02.166 I/Icing   ( 5306): Indexing done com.google.android.gms-apps
+12-06 09:00:02.178 D/BoundBrokerSvc( 5247): onBind: Intent { act=com.google.android.gms.nearby.exposurenotification.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
+12-06 09:00:02.178 D/BoundBrokerSvc( 5247): Loading bound service for intent: Intent { act=com.google.android.gms.nearby.exposurenotification.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
+12-06 09:00:02.185 I/resolv  (  334): GetAddrInfoHandler::run: {101 786533 101 983141 10132 0}
+12-06 09:00:02.187 I/resolv  (  334): res_nmkquery: (QUERY, IN, AAAA)
+12-06 09:00:02.187 I/resolv  (  334): resolv_cache_lookup: FOUND IN CACHE entry=0x736ba684df90
+12-06 09:00:02.187 I/resolv  (  334): doQuery: rcode=0, ancount=8, return value=272
+12-06 09:00:02.190 W/ChimeraUtils( 5247): Module com.google.android.gms.nearby_en missing resource null(0)
+12-06 09:00:02.191 W/ChimeraUtils( 5247): Module com.google.android.gms.nearby_en missing resource null(0)
+12-06 09:00:02.193 I/resolv  (  334): res_nmkquery: (QUERY, IN, A)
+12-06 09:00:02.193 I/resolv  (  334): resolv_cache_lookup: FOUND IN CACHE entry=0x736bd684f9d0
+12-06 09:00:02.193 I/resolv  (  334): doQuery: rcode=0, ancount=8, return value=176
+12-06 09:00:02.197 D/TrafficStats( 5306): tagSocket(127) with statsTag=0x30004901, statsUid=10132
+12-06 09:00:02.198 I/Icing   ( 5306): Indexing com.google.android.gms-apps from com.google.android.gms
+12-06 09:00:02.198 I/Icing   ( 5306): Indexing done com.google.android.gms-apps
+12-06 09:00:02.204 W/PackageConfigPersister(  517): App-specific configuration not found for packageName: com.kodawick.smartmeterpak.test and userId: 0
+12-06 09:00:02.215 D/CompatibilityChangeReporter( 7811): Compat change id reported: 237531167; UID 10194; state: DISABLED
+12-06 09:00:02.216 W/OpenGLRenderer( 7811): Unknown dataspace 0
+12-06 09:00:02.220 D/PackageManager(  517): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 09:00:02.220 D/PackageManager(  517): Clear ephemeral installer activity
+12-06 09:00:02.259 D/CoreBackPreview(  517): Window{1b22a09 u0 com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c73807d, mPriority=0, mIsAnimationCallback=false}
+12-06 09:00:02.266 I/ActivityManager(  517): Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10119; uidState: BTOP; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-06 09:00:02.286 I/Icing   ( 5306): Indexing com.google.android.gms-apps from com.google.android.gms
+12-06 09:00:02.301 I/Icing   ( 5306): Indexing done com.google.android.gms-apps
+12-06 09:00:02.319 W/ServiceManagerCppClient(  399): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10194 pid=0
+12-06 09:00:02.319 D/PermissionCache(  399): checking android.permission.ROTATE_SURFACE_FLINGER for uid=10194 => denied (137 us)
+12-06 09:00:02.319 W/ServiceManagerCppClient(  399): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10194 pid=7811
+12-06 09:00:02.319 D/PermissionCache(  399): checking android.permission.ROTATE_SURFACE_FLINGER for uid=10194 => denied (102 us)
+12-06 09:00:02.319 W/ServiceManagerCppClient(  399): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10194 pid=7811
+12-06 09:00:02.319 D/PermissionCache(  399): checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10194 => denied (27 us)
+12-06 09:00:02.319 W/ServiceManagerCppClient(  399): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10194 pid=7811
+12-06 09:00:02.319 W/ServiceManagerCppClient(  399): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10194 pid=0
+12-06 09:00:02.319 D/PermissionCache(  399): checking android.permission.ACCESS_SURFACE_FLINGER for uid=10194 => denied (130 us)
+12-06 09:00:02.319 D/PermissionCache(  399): checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10194 => denied (203 us)
+12-06 09:00:02.326 W/OpenGLRenderer( 7811): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-06 09:00:02.381 I/hwservicemanager(  135): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-06 09:00:02.381 I/Gralloc4( 7811): mapper 4.x is not supported
+--------- beginning of kernel
+12-06 09:00:02.572 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-06 09:00:02.417 I/RoleService(  517): Granting default roles...
+12-06 09:00:02.422 E/RoleControllerServiceImpl( 7624): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-06 09:00:02.422 I/Role    ( 7624): com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-06 09:00:02.422 E/RoleControllerServiceImpl( 7624): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-06 09:00:02.423 W/Role    ( 7624): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-06 09:00:02.504 D/CompatibilityChangeReporter(  517): Compat change id reported: 265195908; UID 10189; state: ENABLED
+12-06 09:00:02.504 D/CompatibilityChangeReporter(  517): Compat change id reported: 265195908; UID 10173; state: ENABLED
+12-06 09:00:02.505 D/CompatibilityChangeReporter(  517): Compat change id reported: 265195908; UID 10163; state: ENABLED
+12-06 09:00:02.505 D/CompatibilityChangeReporter(  517): Compat change id reported: 265195908; UID 10138; state: ENABLED
+12-06 09:00:02.505 D/CompatibilityChangeReporter(  517): Compat change id reported: 265195908; UID 10116; state: ENABLED
+12-06 09:00:02.758 D/OomAdjuster(  517): Not killing cached processes
+12-06 09:00:03.039 I/Choreographer( 7811): Skipped 48 frames!  The application may be doing too much work on its main thread.
+12-06 09:00:03.043 W/ServiceManagerCppClient(  517): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10194 pid=0
+12-06 09:00:03.043 D/PermissionCache(  517): checking android.permission.ROTATE_SURFACE_FLINGER for uid=10194 => denied (260 us)
+12-06 09:00:03.044 W/ServiceManagerCppClient(  517): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10194 pid=0
+12-06 09:00:03.044 D/PermissionCache(  517): checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10194 => denied (198 us)
+12-06 09:00:03.044 W/ServiceManagerCppClient(  517): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10194 pid=0
+12-06 09:00:03.044 D/PermissionCache(  517): checking android.permission.ACCESS_SURFACE_FLINGER for uid=10194 => denied (246 us)
+12-06 09:00:03.062 I/AppsFilter(  517): interaction: PackageSetting{58949c1 com.kodawick.smartmeterpak.debug.test/10193} -> PackageSetting{cc97c65 com.kodawick.smartmeterpak.test/10194} BLOCKED
+12-06 09:00:03.062 I/AppsFilter(  517): interaction: PackageSetting{dab70a7 com.kodawick.smartmeterpak.debug/10192} -> PackageSetting{cc97c65 com.kodawick.smartmeterpak.test/10194} BLOCKED
+12-06 09:00:03.062 I/AppsFilter(  517): interaction: PackageSetting{58949c1 com.kodawick.smartmeterpak.debug.test/10193} -> PackageSetting{ceed3a com.google.android.contacts/10155} BLOCKED
+12-06 09:00:03.062 I/AppsFilter(  517): interaction: PackageSetting{dab70a7 com.kodawick.smartmeterpak.debug/10192} -> PackageSetting{ceed3a com.google.android.contacts/10155} BLOCKED
+12-06 09:00:03.087 I/OpenGLRenderer( 7811): Davey! duration=1065ms; Flags=1, FrameTimelineVsyncId=46821, IntendedVsync=377793520419, Vsync=378026853743, InputEventId=0, HandleInputStart=378033100545, AnimationStart=378033100785, PerformTraversalsStart=378033114676, DrawStart=378207783520, FrameDeadline=377810187085, FrameInterval=378033055638, FrameStartTime=16666666, SyncQueued=378213588847, SyncStart=378215423249, IssueDrawCommandsStart=378215725798, SwapBuffers=378755920472, FrameCompleted=378860443668, DequeueBufferDuration=2584, QueueBufferDuration=208249, GpuCompleted=378860443668, SwapBuffersCompleted=378847413008, DisplayPresentTime=0, CommandSubmissionCompleted=378755920472, 
+12-06 09:00:03.089 I/PermissionControllerServiceImpl( 7624): Updating user sensitive for uid 10194
+12-06 09:00:03.091 D/CarrierSvcBindHelper( 1042): onPackageModified: com.kodawick.smartmeterpak.test
+12-06 09:00:03.091 V/MediaPlayerList( 1018): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-06 09:00:03.092 V/MediaPlayerList( 1018): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-06 09:00:03.093 I/InputReader(  517): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-06 09:00:03.094 D/CarrierSvcBindHelper( 1042): No carrier app for: 0
+12-06 09:00:03.096 D/ControlsListingControllerImpl(  829): ServiceConfig reloaded, count: 0
+12-06 09:00:03.101 D/ImsResolver( 1042): maybeAddedImsService, packageName: com.kodawick.smartmeterpak.test
+12-06 09:00:03.104 W/ProcessStats(  517): Tracking association SourceState{d717b36 com.google.android.googlequicksearchbox:search/10131 BTop #15480} whose proc state 2 is better than process ProcessState{23cb2ff com.google.android.googlequicksearchbox:interactor/10131 pkg=com.google.android.googlequicksearchbox} proc state 4 (2477 skipped)
+12-06 09:00:03.106 E/TaskPersister(  517): File error accessing recents directory (directory doesn't exist?).
+12-06 09:00:03.110 I/FontLog ( 5247): Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-06 09:00:03.111 I/FontLog ( 5247): Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-06 09:00:03.115 D/CompatibilityChangeReporter(  517): Compat change id reported: 214016041; UID 10194; state: ENABLED
+12-06 09:00:03.115 I/ImeTracker(  517): com.kodawick.smartmeterpak.test:53d5b45c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-06 09:00:03.115 I/ImeTracker(  517): com.kodawick.smartmeterpak.test:53d5b45c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-06 09:00:03.117 W/WindowOnBackDispatcher(  829): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@3b6f037
+12-06 09:00:03.117 W/InputManager-JNI(  517): Input channel object '36f1aca Splash Screen com.kodawick.smartmeterpak.test (client)' was disposed without first being removed with the input manager!
+12-06 09:00:03.118 D/StylusManager(  829): Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-06 09:00:03.119 D/CoreBackPreview(  517): Window{36f1aca u0 Splash Screen com.kodawick.smartmeterpak.test EXITING}: Setting back callback null
+12-06 09:00:03.120 I/GoogleInputMethodService( 1530): GoogleInputMethodService.onFinishInput():3227 
+12-06 09:00:03.121 I/GoogleInputMethodService( 1530): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-06 09:00:03.121 I/GoogleInputMethodService( 1530): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.kodawick.smartmeterpak.test fieldId=0 fieldName=null extras=null}, false)
+12-06 09:00:03.121 I/GoogleInputMethodService( 1530): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-06 09:00:03.121 I/GoogleInputMethodService( 1530): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-06 09:00:03.121 I/FontLog ( 5247): Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-06 09:00:03.123 I/ActivityTaskManager(  517): Displayed com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity for user 0: +1s564ms
+12-06 09:00:03.126 I/ImeTracker( 1085): com.google.android.apps.nexuslauncher:b5cd0944: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-06 09:00:03.126 W/InputMethodManagerService(  517): Ignoring hideSoftInput of uid 10169 : com.android.internal.inputmethod.IInputMethodClient$Stub$Proxy@73ccc8c
+12-06 09:00:03.126 I/ImeTracker(  517): com.google.android.apps.nexuslauncher:b5cd0944: onCancelled at PHASE_SERVER_CLIENT_FOCUSED
+12-06 09:00:03.127 I/FontLog ( 5247): Pulling font file for id = 8, cache size = 7 [CONTEXT service_id=132 ]
+12-06 09:00:03.130 D/OneSearchSuggestProvider( 1085): Shut down the binder channel
+12-06 09:00:03.130 I/IPCThreadState( 1085): oneway function results for code 2 on binder at 0x790919276400 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-06 09:00:03.136 V/MediaPlayerList( 1018): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-06 09:00:03.137 D/StylusManager(  829): Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-06 09:00:03.137 V/MediaPlayerList( 1018): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-06 09:00:03.145 I/PBSessionCacheImpl( 1721): Deleted sessionId[7570834592867364] from persistence.
+12-06 09:00:03.156 W/SearchServiceCore( 1721): Abort, client detached.
+12-06 09:00:03.160 D/StylusManager(  829): Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-06 09:00:03.160 D/CarrierSvcBindHelper( 1042): onPackageModified: com.google.android.contacts
+12-06 09:00:03.161 D/CarrierSvcBindHelper( 1042): No carrier app for: 0
+12-06 09:00:03.161 D/ControlsListingControllerImpl(  829): ServiceConfig reloaded, count: 0
+12-06 09:00:03.164 D/StylusManager(  829): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-06 09:00:03.167 D/StylusManager(  829): Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-06 09:00:03.167 D/StylusManager(  829): Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-06 09:00:03.171 D/ImsResolver( 1042): maybeAddedImsService, packageName: com.google.android.contacts
+12-06 09:00:03.171 I/InputReader(  517): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-06 09:00:03.173 D/StylusManager(  829): Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-06 09:00:03.178 D/StylusManager(  829): Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-06 09:00:03.180 D/StylusManager(  829): Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-06 09:00:03.180 D/StylusManager(  829): Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-06 09:00:03.181 D/StylusManager(  829): Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-06 09:00:03.182 D/StylusManager(  829): Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-06 09:00:03.182 D/StylusManager(  829): Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-06 09:00:03.182 D/StylusManager(  829): Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-06 09:00:03.182 D/StylusManager(  829): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-06 09:00:03.182 D/StylusManager(  829): Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-06 09:00:03.182 D/StylusManager(  829): Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-06 09:00:03.188 I/FontLog ( 5247): Pulling font file for id = 8, cache size = 7 [CONTEXT service_id=132 ]
+12-06 09:00:03.193 I/PermissionControllerServiceImpl( 7624): Updating user sensitive for uid 10155
+12-06 09:00:03.195 D/EGL_emulation(  829): app_time_stats: avg=1375.69ms min=3.96ms max=4993.37ms count=4
+12-06 09:00:03.211 I/AiAiEcho( 1582): AppFetcherImpl onPackageChanged com.kodawick.smartmeterpak.test.
+12-06 09:00:03.216 I/AiAiEcho( 1582): AppIndexer Package:[com.kodawick.smartmeterpak.test] UserProfile:[0] Enabled:[true].
+12-06 09:00:03.221 I/AiAiEcho( 1582): AppFetcherImplV2 updateApps package:[com.kodawick.smartmeterpak.test], userId:[0], reason:[package is updated.].
+12-06 09:00:03.232 D/EGL_emulation(  829): app_time_stats: avg=2754.91ms min=430.44ms max=5079.38ms count=2
+12-06 09:00:03.249 E/system_server(  517): No package ID 7f found for resource ID 0x7f080107.
+12-06 09:00:03.249 E/system_server(  517): No package ID 7f found for resource ID 0x7f150560.
+12-06 09:00:03.259 I/AiAiEcho( 1582): AppFetcherImpl onPackageChanged com.google.android.contacts.
+12-06 09:00:03.260 I/AiAiEcho( 1582): AppIndexer Package:[com.google.android.contacts] UserProfile:[0] Enabled:[true].
+12-06 09:00:03.260 I/AiAiEcho( 1582): AppFetcherImplV2 updateApps package:[com.google.android.contacts], userId:[0], reason:[package is updated.].
+12-06 09:00:03.573 I/Fitness ( 5247): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-06 09:00:03.578 W/ChimeraUtils( 5247): Module com.google.android.gms.nearby_en missing resource null(0)
+12-06 09:00:03.580 I/Fitness ( 5247): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-06 09:00:03.581 I/Fitness ( 5247): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-06 09:00:03.582 I/Fitness ( 5247): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-06 09:00:03.586 W/ChimeraUtils( 5247): Module com.google.android.gms.nearby_en missing resource null(0)
+12-06 09:00:03.596 W/ChimeraUtils( 5247): Module com.google.android.gms.nearby_en missing resource null(0)
+12-06 09:00:03.597 I/Icing   ( 5306): Indexing com.google.android.gms-apps from com.google.android.gms
+12-06 09:00:03.597 W/ChimeraUtils( 5247): Module com.google.android.gms.nearby_en missing resource null(0)
+12-06 09:00:03.604 I/Icing   ( 5306): Indexing done com.google.android.gms-apps
+12-06 09:00:03.604 I/Icing   ( 5306): Indexing com.google.android.gms-apps from com.google.android.gms
+12-06 09:00:03.604 I/Icing   ( 5306): Indexing done com.google.android.gms-apps
+12-06 09:00:03.619 I/Bugle   ( 4161): BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@77e50e9
+12-06 09:00:04.824 I/AidlLazyServiceRegistrar( 7758): Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+12-06 09:00:04.824 I/AidlLazyServiceRegistrar( 7758): Trying to shut down the service. No clients in use for any service in process.
+12-06 09:00:04.826 I/AidlLazyServiceRegistrar( 7758): Unregistered all clients and exiting
+12-06 09:00:05.015 I/servicemanager(    0): Notifying artd they don't (previously: do) have clients when we now have no record of a client
+12-06 09:00:05.017 I/servicemanager(    0): Unregistering artd
+12-06 09:00:05.018 I/BpBinder(    0): onLastStrongRef automatically unlinking death recipients:
+12-06 09:00:05.021 I/init    (    0): Service 'artd' (pid 7758) exited with status 0 oneshot service took 3.755000 seconds in background
+12-06 09:00:05.023 I/init    (    0): Sending signal 9 to service 'artd' (pid 7758) process group...
+12-06 09:00:05.024 I/libprocessgroup(    0): Successfully killed process cgroup uid 1082 pid 7758 in 0ms
+12-06 09:00:05.723 I/GMS_MM_Logger( 5306): Memory Metric Logging not allowed. Stopping.
+12-06 09:00:07.624 D/ProfileInstaller( 7811): Installing profile for com.kodawick.smartmeterpak.test
+12-06 09:00:08.144 D/ActivityManager(  517): freezing 6082 com.kodawick.smartmeterpak.debug.test
+12-06 09:00:08.195 D/OomAdjuster(  517): Not killing cached processes
+12-06 09:00:09.173 D/ActivityManager(  517): freezing 1677 com.google.android.apps.youtube.music
+12-06 09:00:09.196 D/BtGatt.ScanManager( 1018): uid 10132 isForeground true scanMode -1
+12-06 09:00:09.196 D/BtGatt.ScanManager( 1018): uid 10132 isForeground true scanMode 1
+12-06 09:00:09.197 D/BtGatt.ScanManager( 1018): uid 10132 isForeground true scanMode -1
+12-06 09:00:09.741 D/ActivityManager(  517): freezing 3699 com.google.android.projection.gearhead:shared
+12-06 09:00:09.813 D/ActivityManager(  517): freezing 2964 com.google.android.dialer
+12-06 09:00:09.852 D/ActivityManager(  517): freezing 4639 com.google.android.googlequicksearchbox
+12-06 09:00:09.994 V/ContactsProvider( 1857): Scheduled notifyChange started.
+12-06 09:00:09.995 D/BluetoothPbapService( 1018):  onChange on contact uri 
+12-06 09:00:10.000 D/BluetoothPbapUtils( 1018): primaryVersionCounter = 0, secondaryVersionCounter=0
+12-06 09:00:10.010 I/NetworkScheduler.Stats( 5247): Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService started execution. cause:9 exec_start_elapsed_seconds: 385 [CONTEXT service_id=218 ]
+12-06 09:00:10.012 I/NetworkScheduler.Stats( 5247): Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService finished executing. cause:9 result: 1 elapsed_millis: 4 uptime_millis: 4 exec_start_elapsed_seconds: 385 [CONTEXT service_id=218 ]
+12-06 09:00:10.065 I/ChimeraConfigurator( 5306): Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-06 09:00:10.067 D/ActivityManager(  517): freezing 1783 com.google.android.youtube
+12-06 09:00:10.072 I/ChimeraConfigurator( 5306): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-06 09:00:10.073 D/ActivityManager(  517): freezing 3701 com.google.android.gm
+12-06 09:00:10.075 I/GmsDebugLogger( 5306): [73] 1801
+12-06 09:00:10.076 W/ZappDownloader( 5306): No successful module downloads for requested features [vision.ocr].
+12-06 09:00:10.076 I/GmsDebugLogger( 5306): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-06 09:00:10.078 W/ChimeraConfigService( 5306): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-06 09:00:10.078 I/GmsDebugLogger( 5306): [83] 1 [vision.ocr]
+12-06 09:00:10.079 W/Vision  ( 5306): Request for optional module download of ocr failed. Request again.
+12-06 09:00:10.079 W/Vision  ( 5306): Would have logged:
+12-06 09:00:10.079 W/Vision  ( 5306): # dsae@37884fe7
+12-06 09:00:10.079 I/Vision  ( 5306): Schedule retrying download ocr at 385894 with backoff 20 seconds
+12-06 09:00:10.442 D/ActivityManager(  517): freezing 2716 com.android.chrome
+12-06 09:00:11.002 W/JobScheduler(  517): Job didn't exist in JobStore: 2d8fbbc #u0a155/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+12-06 09:00:11.236 I/logd    (    0): start watching /data/system/packages.list ...
+12-06 09:00:11.238 I/logd    (    0): ReadPackageList, total packages: 202
+12-06 09:00:11.920 I/keystore2(  157): system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-06 09:00:12.002 D/PackageManager(  517): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 09:00:12.002 D/PackageManager(  517): Clear ephemeral installer activity
+12-06 09:00:12.005 D/PackageManager(  517): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-06 09:00:12.006 D/PackageManager(  517): Clear ephemeral installer activity
+12-06 09:00:12.526 D/ActivityManager(  517): freezing 5872 com.google.android.settings.intelligence
+12-06 09:00:12.526 D/ActivityManager(  517): freezing 7610 com.google.android.marvin.talkback
+12-06 09:00:12.526 D/ActivityManager(  517): freezing 7604 com.google.android.healthconnect.controller
+12-06 09:00:12.527 D/ActivityManager(  517): freezing 7569 com.google.android.cellbroadcastreceiver
+12-06 09:00:12.527 D/ActivityManager(  517): freezing 7552 com.android.traceur
+12-06 09:00:12.527 D/ActivityManager(  517): freezing 7549 com.android.emergency
+12-06 09:00:13.003 I/AppsFilter(  517): interaction: PackageSetting{58949c1 com.kodawick.smartmeterpak.debug.test/10193} -> PackageSetting{9bca9ec com.google.android.contacts/10155} BLOCKED
+12-06 09:00:13.003 I/AppsFilter(  517): interaction: PackageSetting{dab70a7 com.kodawick.smartmeterpak.debug/10192} -> PackageSetting{9bca9ec com.google.android.contacts/10155} BLOCKED
+12-06 09:00:13.007 I/InputReader(  517): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-06 09:00:13.008 D/CarrierSvcBindHelper( 1042): onPackageModified: com.google.android.contacts
+12-06 09:00:13.008 V/MediaPlayerList( 1018): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-06 09:00:13.008 V/MediaPlayerList( 1018): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-06 09:00:13.010 D/ControlsListingControllerImpl(  829): ServiceConfig reloaded, count: 0
+12-06 09:00:13.013 I/PermissionControllerServiceImpl( 7624): Updating user sensitive for uid 10155
+12-06 09:00:13.013 D/CarrierSvcBindHelper( 1042): No carrier app for: 0
+12-06 09:00:13.014 E/system_server(  517): No package ID 7f found for resource ID 0x7f080107.
+12-06 09:00:13.015 E/system_server(  517): No package ID 7f found for resource ID 0x7f150560.
+12-06 09:00:13.016 D/StylusManager(  829): Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-06 09:00:13.016 D/StylusManager(  829): Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-06 09:00:13.022 D/StylusManager(  829): Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-06 09:00:13.022 D/StylusManager(  829): Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-06 09:00:13.023 I/AiAiEcho( 1582): AppFetcherImpl onPackageChanged com.google.android.contacts.
+12-06 09:00:13.023 I/AiAiEcho( 1582): AppIndexer Package:[com.google.android.contacts] UserProfile:[0] Enabled:[true].
+12-06 09:00:13.023 I/AiAiEcho( 1582): AppFetcherImplV2 updateApps package:[com.google.android.contacts], userId:[0], reason:[package is updated.].
+12-06 09:00:13.024 D/StylusManager(  829): Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-06 09:00:13.024 D/StylusManager(  829): Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-06 09:00:13.024 D/StylusManager(  829): Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-06 09:00:13.026 D/StylusManager(  829): Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-06 09:00:13.026 D/StylusManager(  829): Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-06 09:00:13.026 D/StylusManager(  829): Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-06 09:00:13.028 D/StylusManager(  829): Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-06 09:00:13.033 D/ImsResolver( 1042): maybeAddedImsService, packageName: com.google.android.contacts
+12-06 09:00:13.040 W/System  ( 7624): A resource failed to call MemoryIntArray.close. 
+12-06 09:00:13.131 W/ActivityTaskManager(  517): callingPackage for (uid=2000, pid=7887) has no WPC
+12-06 09:00:13.132 D/CompatibilityChangeReporter(  517): Compat change id reported: 265464455; UID 10194; state: DISABLED
+12-06 09:00:13.132 D/CompatibilityChangeReporter(  517): Compat change id reported: 265452344; UID 10194; state: DISABLED
+12-06 09:00:13.132 D/CompatibilityChangeReporter(  517): Compat change id reported: 266124927; UID 10194; state: DISABLED
+12-06 09:00:13.132 D/CompatibilityChangeReporter(  517): Compat change id reported: 265451093; UID 10194; state: DISABLED
+12-06 09:00:13.132 D/CompatibilityChangeReporter(  517): Compat change id reported: 265456536; UID 10194; state: DISABLED
+12-06 09:00:13.132 D/CompatibilityChangeReporter(  517): Compat change id reported: 255940284; UID 10194; state: DISABLED
+12-06 09:00:13.132 D/CompatibilityChangeReporter(  517): Compat change id reported: 236283604; UID 10194; state: DISABLED
+12-06 09:00:13.132 D/CompatibilityChangeReporter(  517): Compat change id reported: 263959004; UID 10194; state: DISABLED
+12-06 09:00:13.133 D/CompatibilityChangeReporter(  517): Compat change id reported: 264304459; UID 10194; state: DISABLED
+12-06 09:00:13.133 D/CompatibilityChangeReporter(  517): Compat change id reported: 264301586; UID 10194; state: DISABLED
+12-06 09:00:13.133 D/CompatibilityChangeReporter(  517): Compat change id reported: 254631730; UID 10194; state: DISABLED
+12-06 09:00:13.133 D/CompatibilityChangeReporter(  517): Compat change id reported: 273509367; UID 10194; state: DISABLED
+12-06 09:00:13.133 D/CompatibilityChangeReporter(  517): Compat change id reported: 263259275; UID 10194; state: DISABLED
+12-06 09:00:13.133 D/CompatibilityChangeReporter(  517): Compat change id reported: 174042980; UID 10194; state: DISABLED
+12-06 09:00:13.133 D/CompatibilityChangeReporter(  517): Compat change id reported: 174042936; UID 10194; state: DISABLED
+12-06 09:00:13.133 D/CompatibilityChangeReporter(  517): Compat change id reported: 181136395; UID 10194; state: DISABLED
+12-06 09:00:13.133 D/CompatibilityChangeReporter(  517): Compat change id reported: 194480991; UID 10194; state: ENABLED
+12-06 09:00:13.133 D/CompatibilityChangeReporter(  517): Compat change id reported: 197654537; UID 10194; state: ENABLED
+12-06 09:00:13.134 D/KeyguardService(  829): setOccluded(false)
+12-06 09:00:13.134 D/KeyguardViewMediator(  829): setOccluded(false)
+12-06 09:00:13.134 I/ActivityTaskManager(  517): START u0 {flg=0x10000000 cmp=com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-06 09:00:13.134 D/KeyguardViewMediator(  829): handleSetOccluded(false)
+12-06 09:00:13.134 D/WindowManagerShell(  829): onActivityRestartAttempt: ComponentInfo{com.kodawick.smartmeterpak.test/com.kodawick.smartmeterpak.MainActivity}
+12-06 09:00:13.137 I/WorkerManager( 1721): dispose()
+12-06 09:00:13.137 W/A       ( 1721): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-06 09:00:13.505 D/OomAdjuster(  517): Not killing cached processes
+12-06 09:00:13.506 I/Bugle   ( 4161): BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@77e50e9
+12-06 09:00:13.506 W/ProcessStats(  517): Tracking association SourceState{60c946c android.process.acore/10085 BFgs #15637} whose proc state 4 is better than process ProcessState{f584d5e com.google.android.contacts/10155 pkg=com.google.android.contacts} proc state 14 (444 skipped)
+12-06 09:00:13.523 W/ChimeraUtils( 5247): Module com.google.android.gms.nearby_en missing resource null(0)
+12-06 09:00:13.524 I/Fitness ( 5247): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-06 09:00:13.525 W/ChimeraUtils( 5247): Module com.google.android.gms.nearby_en missing resource null(0)
+12-06 09:00:13.532 I/Icing   ( 5306): Indexing com.google.android.gms-apps from com.google.android.gms
+12-06 09:00:13.533 I/Icing   ( 5306): Indexing done com.google.android.gms-apps
+12-06 09:00:13.542 I/Fitness ( 5247): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-06 09:00:15.150 D/BoundBrokerSvc( 5306): onUnbind: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-06 09:00:16.145 D/BoundBrokerSvc( 5247): onUnbind: Intent { act=com.google.android.gms.instantapps.START pkg=com.google.android.gms }
+12-06 09:00:17.186 D/BoundBrokerSvc( 5247): onUnbind: Intent { act=com.google.android.gms.nearby.exposurenotification.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
+12-06 09:00:17.648 D/BoundBrokerSvc( 5247): onUnbind: Intent { act=com.google.android.gms.pseudonymous.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-06 09:00:18.138 E/BLASTSyncEngine(  517): WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
+12-06 09:00:18.362 I/logd    (    0): logdr: UID=2000 GID=2000 PID=7900 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-06 09:00:18.379 I/logd    (    0): logdr: UID=2000 GID=2000 PID=7903 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
